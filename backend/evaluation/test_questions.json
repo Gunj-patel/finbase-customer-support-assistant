@@ -1,0 +1,203 @@
+
+[
+  {
+    "id": 1,
+    "question": "What additional interest rate do senior citizens receive on fixed deposits?",
+    "expected_answer": "Customers aged 60 years and above receive an additional 0.50% p.a. over the regular FD interest rate. For a regular rate of 7.50% p.a., the effective rate is 8.00% p.a.",
+    "expected_source": "sample_1.pdf",
+    "expected_pages": [],
+    "answerable": true
+  },
+  {
+    "id": 2,
+    "question": "What is the maximum amount that can be deposited in a single FinBase fixed deposit?",
+    "expected_answer": "The maximum single fixed deposit amount is ₹50,00,000.",
+    "expected_source": "sample_1.pdf",
+    "expected_pages": [],
+    "answerable": true
+  },
+  {
+    "id": 3,
+    "question": "What happens if a customer closes an FD prematurely?",
+    "expected_answer": "A 1% deduction is applied to the applicable interest rate. If the FD is closed within 7 days, no interest is paid.",
+    "expected_source": "sample_1.pdf",
+    "expected_pages": [],
+    "answerable": true
+  },
+  {
+    "id": 4,
+    "question": "What is the minimum investment amount and purity of FinBase digital gold?",
+    "expected_answer": "Digital gold investment starts at ₹10 and has a purity of 24K, or 99.9%.",
+    "expected_source": "sample_1.pdf",
+    "expected_pages": [],
+    "answerable": true
+  },
+  {
+    "id": 5,
+    "question": "What is the standard daily UPI payment limit?",
+    "expected_answer": "The standard UPI daily limit is ₹1,00,000 per calendar day, with a maximum of 20 outbound transactions per rolling 24 hours.",
+    "expected_source": ["sample_2.pdf", "sample_4.pdf"],
+    "expected_pages": [],
+    "answerable": true
+  },
+  {
+    "id": 6,
+    "question": "What is the outward UPI payment limit during the first 24 hours after resetting a UPI PIN?",
+    "expected_answer": "Outward UPI payments are cumulatively limited to ₹5,000 during the initial 24 hours after a UPI PIN reset.",
+    "expected_source": "sample_2.pdf",
+    "expected_pages": [],
+    "answerable": true
+  },
+  {
+    "id": 7,
+    "question": "Within how much time does FinBase reverse a failed UPI debit?",
+    "expected_answer": "FinBase's stated standard reversal timeline for a failed UPI debit is T+2 business days.",
+    "expected_source": "sample_2.pdf",
+    "expected_pages": [],
+    "answerable": true
+  },
+  {
+    "id": 8,
+    "question": "What does UPI response code U16 mean?",
+    "expected_answer": "U16 indicates that a risk threshold has been exceeded and the payment has been blocked for security. A biometric step-up verification is required.",
+    "expected_source": "sample_2.pdf",
+    "expected_pages": [],
+    "answerable": true
+  },
+  {
+    "id": 9,
+    "question": "Does the FinBase Neo credit card have joining or annual fees?",
+    "expected_answer": "No. The Neo credit card is lifetime free, with zero joining and renewal fees.",
+    "expected_source": "sample_3.pdf",
+    "expected_pages": [],
+    "answerable": true
+  },
+  {
+    "id": 10,
+    "question": "What cashback does the FinBase Neo credit card offer?",
+    "expected_answer": "It offers 1% unlimited cashback on eligible retail POS and online transactions. Exclusions include fuel, wallet reloads, cash withdrawals and government utility payments.",
+    "expected_source": "sample_3.pdf",
+    "expected_pages": [],
+    "answerable": true
+  },
+  {
+    "id": 11,
+    "question": "What is the foreign currency markup on the FinBase Metal credit card?",
+    "expected_answer": "The FinBase Metal credit card has a foreign currency markup of 1.00%.",
+    "expected_source": "sample_3.pdf",
+    "expected_pages": [],
+    "answerable": true
+  },
+  {
+    "id": 12,
+    "question": "What monthly finance charge applies to an unpaid credit card statement balance?",
+    "expected_answer": "The finance charge is 3.49% per month, equivalent to 41.88% per annum.",
+    "expected_source": "sample_3.pdf",
+    "expected_pages": [],
+    "answerable": true
+  },
+  {
+    "id": 13,
+    "question": "What is the minimum balance requirement for a FinBase digital savings account?",
+    "expected_answer": "The account has zero minimum balance requirements and no maintenance charges or penalties.",
+    "expected_source": "sample_4.pdf",
+    "expected_pages": [],
+    "answerable": true
+  },
+  {
+    "id": 14,
+    "question": "What interest rate applies to the first ₹1,00,000 in a FinBase savings account?",
+    "expected_answer": "The interest rate is 3.50% per annum on balances up to ₹1,00,000.",
+    "expected_source": "sample_4.pdf",
+    "expected_pages": [],
+    "answerable": true
+  },
+  {
+    "id": 15,
+    "question": "How much can a customer transfer through IMPS per calendar day?",
+    "expected_answer": "IMPS transfers are free, with a daily limit of up to ₹5,00,000 per calendar day.",
+    "expected_source": "sample_4.pdf",
+    "expected_pages": [],
+    "answerable": true
+  },
+  {
+    "id": 16,
+    "question": "What fee does FinBase charge for cash withdrawals from a savings account at an ATM after the free monthly withdrawal allowance is exhausted?",
+    "expected_answer": "A fee of ₹21 plus 18% GST is charged for each withdrawal after the applicable free withdrawal allowance.",
+    "expected_source": "sample_4.pdf",
+    "expected_pages": [],
+    "answerable": true
+  },
+  {
+    "id": 17,
+    "question": "What is the processing fee for a FinBase personal loan?",
+    "expected_answer": "The processing fee is 1.5% of the loan amount, subject to a minimum of ₹1,000 and a maximum of ₹15,000, plus 18% GST.",
+    "expected_source": "sample_5.pdf",
+    "expected_pages": [],
+    "answerable": true
+  },
+  {
+    "id": 18,
+    "question": "What foreclosure charge applies if a personal loan is closed after 18 months?",
+    "expected_answer": "For foreclosure before 24 months, the charge is 3% of the outstanding principal plus 18% GST.",
+    "expected_source": "sample_5.pdf",
+    "expected_pages": [],
+    "answerable": true
+  },
+  {
+    "id": 19,
+    "question": "When can a customer make a penalty-free part-prepayment on a personal loan?",
+    "expected_answer": "After at least 6 consecutive EMIs, a customer can part-prepay up to 25% of the outstanding principal once per financial year without a penalty.",
+    "expected_source": "sample_5.pdf",
+    "expected_pages": [],
+    "answerable": true
+  },
+  {
+    "id": 20,
+    "question": "What is the minimum monthly take-home salary required for a FinBase personal loan?",
+    "expected_answer": "The minimum net monthly in-hand salary requirement is ₹25,000, directly credited to a bank account.",
+    "expected_source": "sample_5.pdf",
+    "expected_pages": [],
+    "answerable": true
+  },
+  {
+    "id": 21,
+    "question": "Which documents are accepted as Officially Valid Documents for FinBase KYC?",
+    "expected_answer": "The accepted documents are Aadhaar, PAN, Indian Passport, Driving Licence and Voter ID.",
+    "expected_source": "sample_6.pdf",
+    "expected_pages": [],
+    "answerable": true
+  },
+  {
+    "id": 22,
+    "question": "What are the monthly and annual credit limits for a Minimum KYC account?",
+    "expected_answer": "A Minimum KYC account has a monthly credit transaction limit of ₹10,000 and an annual cumulative limit of ₹1,00,000.",
+    "expected_source": "sample_6.pdf",
+    "expected_pages": [],
+    "answerable": true
+  },
+  {
+    "id": 23,
+    "question": "What documents and equipment are required for FinBase Video KYC?",
+    "expected_answer": "The customer needs the original physical PAN card, a blank white sheet, a black or blue pen, a suitable device with camera and microphone, a reliable internet connection and GPS enabled to verify their presence in India.",
+    "expected_source": "sample_6.pdf",
+    "expected_pages": [],
+    "answerable": true
+  },
+  {
+    "id": 24,
+    "question": "When does a FinBase account become inactive and when does it become dormant?",
+    "expected_answer": "An account becomes inactive after 12 continuous months without customer-initiated financial transactions and dormant after 24 continuous months.",
+    "expected_source": "sample_6.pdf",
+    "expected_pages": [],
+    "answerable": true
+  },
+  {
+    "id": 25,
+    "question": "What is the date of birth of FinBase's CEO?",
+    "expected_answer": "I could not find this information in the available FinBase documents.",
+    "expected_source": null,
+    "expected_pages": [],
+    "answerable": false
+  }
+]

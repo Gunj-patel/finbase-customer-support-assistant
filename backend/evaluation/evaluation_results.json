@@ -1,0 +1,684 @@
+{
+    "summary": {
+        "total_questions": 25,
+        "answerable_questions": 24,
+        "unsupported_questions": 1,
+        "precision_at_4": 0.9271,
+        "recall_at_4": 1.0,
+        "mean_reciprocal_rank": 1.0,
+        "unsupported_queries_passing_threshold": 0
+    },
+    "results": [
+        {
+            "id": 1,
+            "question": "What additional interest rate do senior citizens receive on fixed deposits?",
+            "expected_source": "sample_1.pdf",
+            "retrieved_sources": [
+                "sample_1.pdf",
+                "sample_1.pdf",
+                "sample_1.pdf",
+                "sample_1.pdf"
+            ],
+            "retrieved_pages": [
+                8,
+                16,
+                11,
+                21
+            ],
+            "distances": [
+                0.36918365955352783,
+                0.36559104919433594,
+                0.37119728326797485,
+                0.3699074983596802
+            ],
+            "precision_at_k": 1.0,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "expected_source_found": true
+        },
+        {
+            "id": 2,
+            "question": "What is the maximum amount that can be deposited in a single FinBase fixed deposit?",
+            "expected_source": "sample_1.pdf",
+            "retrieved_sources": [
+                "sample_1.pdf",
+                "sample_1.pdf",
+                "sample_1.pdf",
+                "sample_1.pdf"
+            ],
+            "retrieved_pages": [
+                9,
+                19,
+                14,
+                24
+            ],
+            "distances": [
+                0.3233131766319275,
+                0.3206711411476135,
+                0.3319932818412781,
+                0.32998645305633545
+            ],
+            "precision_at_k": 1.0,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "expected_source_found": true
+        },
+        {
+            "id": 3,
+            "question": "What happens if a customer closes an FD prematurely?",
+            "expected_source": "sample_1.pdf",
+            "retrieved_sources": [
+                "sample_1.pdf",
+                "sample_5.pdf",
+                "sample_5.pdf",
+                "sample_5.pdf"
+            ],
+            "retrieved_pages": [
+                2,
+                25,
+                15,
+                10
+            ],
+            "distances": [
+                0.6016910672187805,
+                0.6270619034767151,
+                0.6321090459823608,
+                0.6364696621894836
+            ],
+            "precision_at_k": 0.25,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "expected_source_found": true
+        },
+        {
+            "id": 4,
+            "question": "What is the minimum investment amount and purity of FinBase digital gold?",
+            "expected_source": "sample_1.pdf",
+            "retrieved_sources": [
+                "sample_1.pdf",
+                "sample_1.pdf",
+                "sample_1.pdf",
+                "sample_1.pdf"
+            ],
+            "retrieved_pages": [
+                20,
+                15,
+                10,
+                2
+            ],
+            "distances": [
+                0.3171282410621643,
+                0.31831085681915283,
+                0.32454633712768555,
+                0.360287606716156
+            ],
+            "precision_at_k": 1.0,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "expected_source_found": true
+        },
+        {
+            "id": 5,
+            "question": "What is the standard daily UPI payment limit?",
+            "expected_source": [
+                "sample_2.pdf",
+                "sample_4.pdf"
+            ],
+            "retrieved_sources": [
+                "sample_2.pdf",
+                "sample_2.pdf",
+                "sample_4.pdf",
+                "sample_2.pdf"
+            ],
+            "retrieved_pages": [
+                16,
+                9,
+                10,
+                19
+            ],
+            "distances": [
+                0.2963111996650696,
+                0.29717153310775757,
+                0.30957913398742676,
+                0.3231659531593323
+            ],
+            "precision_at_k": 1.0,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "expected_source_found": true
+        },
+        {
+            "id": 6,
+            "question": "What is the outward UPI payment limit during the first 24 hours after resetting a UPI PIN?",
+            "expected_source": "sample_2.pdf",
+            "retrieved_sources": [
+                "sample_2.pdf",
+                "sample_2.pdf",
+                "sample_2.pdf",
+                "sample_2.pdf"
+            ],
+            "retrieved_pages": [
+                14,
+                19,
+                12,
+                1
+            ],
+            "distances": [
+                0.23311954736709595,
+                0.2491055727005005,
+                0.25466203689575195,
+                0.23641425371170044
+            ],
+            "precision_at_k": 1.0,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "expected_source_found": true
+        },
+        {
+            "id": 7,
+            "question": "Within how much time does FinBase reverse a failed UPI debit?",
+            "expected_source": "sample_2.pdf",
+            "retrieved_sources": [
+                "sample_2.pdf",
+                "sample_2.pdf",
+                "sample_2.pdf",
+                "sample_2.pdf"
+            ],
+            "retrieved_pages": [
+                11,
+                22,
+                19,
+                12
+            ],
+            "distances": [
+                0.41769224405288696,
+                0.3671058416366577,
+                0.3681133985519409,
+                0.37789130210876465
+            ],
+            "precision_at_k": 1.0,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "expected_source_found": true
+        },
+        {
+            "id": 8,
+            "question": "What does UPI response code U16 mean?",
+            "expected_source": "sample_2.pdf",
+            "retrieved_sources": [
+                "sample_2.pdf",
+                "sample_2.pdf",
+                "sample_2.pdf",
+                "sample_2.pdf"
+            ],
+            "retrieved_pages": [
+                2,
+                6,
+                5,
+                4
+            ],
+            "distances": [
+                0.4048296809196472,
+                0.37792909145355225,
+                0.3927561044692993,
+                0.39806067943573
+            ],
+            "precision_at_k": 1.0,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "expected_source_found": true
+        },
+        {
+            "id": 9,
+            "question": "Does the FinBase Neo credit card have joining or annual fees?",
+            "expected_source": "sample_3.pdf",
+            "retrieved_sources": [
+                "sample_3.pdf",
+                "sample_3.pdf",
+                "sample_3.pdf",
+                "sample_3.pdf"
+            ],
+            "retrieved_pages": [
+                23,
+                13,
+                22,
+                15
+            ],
+            "distances": [
+                0.12158715724945068,
+                0.12331497669219971,
+                0.11958515644073486,
+                0.14526689052581787
+            ],
+            "precision_at_k": 1.0,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "expected_source_found": true
+        },
+        {
+            "id": 10,
+            "question": "What cashback does the FinBase Neo credit card offer?",
+            "expected_source": "sample_3.pdf",
+            "retrieved_sources": [
+                "sample_3.pdf",
+                "sample_3.pdf",
+                "sample_3.pdf",
+                "sample_3.pdf"
+            ],
+            "retrieved_pages": [
+                15,
+                17,
+                10,
+                1
+            ],
+            "distances": [
+                0.351071298122406,
+                0.35320061445236206,
+                0.3887825012207031,
+                0.4372095465660095
+            ],
+            "precision_at_k": 1.0,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "expected_source_found": true
+        },
+        {
+            "id": 11,
+            "question": "What is the foreign currency markup on the FinBase Metal credit card?",
+            "expected_source": "sample_3.pdf",
+            "retrieved_sources": [
+                "sample_3.pdf",
+                "sample_3.pdf",
+                "sample_3.pdf",
+                "sample_3.pdf"
+            ],
+            "retrieved_pages": [
+                22,
+                13,
+                26,
+                14
+            ],
+            "distances": [
+                0.23475253582000732,
+                0.28690510988235474,
+                0.23406696319580078,
+                0.24360430240631104
+            ],
+            "precision_at_k": 1.0,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "expected_source_found": true
+        },
+        {
+            "id": 12,
+            "question": "What monthly finance charge applies to an unpaid credit card statement balance?",
+            "expected_source": "sample_3.pdf",
+            "retrieved_sources": [
+                "sample_3.pdf",
+                "sample_3.pdf",
+                "sample_3.pdf",
+                "sample_3.pdf"
+            ],
+            "retrieved_pages": [
+                10,
+                20,
+                17,
+                19
+            ],
+            "distances": [
+                0.28556519746780396,
+                0.27777862548828125,
+                0.29292523860931396,
+                0.28961652517318726
+            ],
+            "precision_at_k": 1.0,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "expected_source_found": true
+        },
+        {
+            "id": 13,
+            "question": "What is the minimum balance requirement for a FinBase digital savings account?",
+            "expected_source": "sample_4.pdf",
+            "retrieved_sources": [
+                "sample_4.pdf",
+                "sample_4.pdf",
+                "sample_4.pdf",
+                "sample_4.pdf"
+            ],
+            "retrieved_pages": [
+                1,
+                9,
+                15,
+                10
+            ],
+            "distances": [
+                0.20810586214065552,
+                0.3047618269920349,
+                0.4463491439819336,
+                0.36878466606140137
+            ],
+            "precision_at_k": 1.0,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "expected_source_found": true
+        },
+        {
+            "id": 14,
+            "question": "What interest rate applies to the first ₹1,00,000 in a FinBase savings account?",
+            "expected_source": "sample_4.pdf",
+            "retrieved_sources": [
+                "sample_4.pdf",
+                "sample_4.pdf",
+                "sample_4.pdf",
+                "sample_4.pdf"
+            ],
+            "retrieved_pages": [
+                14,
+                11,
+                19,
+                24
+            ],
+            "distances": [
+                0.3840271830558777,
+                0.3895077109336853,
+                0.38851702213287354,
+                0.3852947950363159
+            ],
+            "precision_at_k": 1.0,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "expected_source_found": true
+        },
+        {
+            "id": 15,
+            "question": "How much can a customer transfer through IMPS per calendar day?",
+            "expected_source": "sample_4.pdf",
+            "retrieved_sources": [
+                "sample_4.pdf",
+                "sample_2.pdf",
+                "sample_4.pdf",
+                "sample_4.pdf"
+            ],
+            "retrieved_pages": [
+                2,
+                8,
+                23,
+                21
+            ],
+            "distances": [
+                0.4513815641403198,
+                0.5614242553710938,
+                0.5262342691421509,
+                0.5277096629142761
+            ],
+            "precision_at_k": 0.75,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "expected_source_found": true
+        },
+        {
+            "id": 16,
+            "question": "What fee does FinBase charge for cash withdrawals from a savings account at an ATM after the free monthly withdrawal allowance is exhausted?",
+            "expected_source": "sample_4.pdf",
+            "retrieved_sources": [
+                "sample_4.pdf",
+                "sample_3.pdf",
+                "sample_3.pdf",
+                "sample_3.pdf"
+            ],
+            "retrieved_pages": [
+                2,
+                14,
+                19,
+                11
+            ],
+            "distances": [
+                0.4398907423019409,
+                0.21476399898529053,
+                0.2644205689430237,
+                0.2732178568840027
+            ],
+            "precision_at_k": 0.25,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "expected_source_found": true
+        },
+        {
+            "id": 17,
+            "question": "What is the processing fee for a FinBase personal loan?",
+            "expected_source": "sample_5.pdf",
+            "retrieved_sources": [
+                "sample_5.pdf",
+                "sample_5.pdf",
+                "sample_5.pdf",
+                "sample_5.pdf"
+            ],
+            "retrieved_pages": [
+                26,
+                21,
+                14,
+                2
+            ],
+            "distances": [
+                0.40991514921188354,
+                0.41238605976104736,
+                0.42176544666290283,
+                0.408522367477417
+            ],
+            "precision_at_k": 1.0,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "expected_source_found": true
+        },
+        {
+            "id": 18,
+            "question": "What foreclosure charge applies if a personal loan is closed after 18 months?",
+            "expected_source": "sample_5.pdf",
+            "retrieved_sources": [
+                "sample_5.pdf",
+                "sample_5.pdf",
+                "sample_5.pdf",
+                "sample_5.pdf"
+            ],
+            "retrieved_pages": [
+                11,
+                19,
+                13,
+                14
+            ],
+            "distances": [
+                0.223099946975708,
+                0.2165730595588684,
+                0.21320486068725586,
+                0.22936654090881348
+            ],
+            "precision_at_k": 1.0,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "expected_source_found": true
+        },
+        {
+            "id": 19,
+            "question": "When can a customer make a penalty-free part-prepayment on a personal loan?",
+            "expected_source": "sample_5.pdf",
+            "retrieved_sources": [
+                "sample_5.pdf",
+                "sample_5.pdf",
+                "sample_5.pdf",
+                "sample_5.pdf"
+            ],
+            "retrieved_pages": [
+                11,
+                21,
+                3,
+                10
+            ],
+            "distances": [
+                0.3377419114112854,
+                0.331180214881897,
+                0.3860260248184204,
+                0.34156328439712524
+            ],
+            "precision_at_k": 1.0,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "expected_source_found": true
+        },
+        {
+            "id": 20,
+            "question": "What is the minimum monthly take-home salary required for a FinBase personal loan?",
+            "expected_source": "sample_5.pdf",
+            "retrieved_sources": [
+                "sample_5.pdf",
+                "sample_5.pdf",
+                "sample_5.pdf",
+                "sample_5.pdf"
+            ],
+            "retrieved_pages": [
+                22,
+                12,
+                17,
+                18
+            ],
+            "distances": [
+                0.28649717569351196,
+                0.3040146827697754,
+                0.30053651332855225,
+                0.3831115961074829
+            ],
+            "precision_at_k": 1.0,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "expected_source_found": true
+        },
+        {
+            "id": 21,
+            "question": "Which documents are accepted as Officially Valid Documents for FinBase KYC?",
+            "expected_source": "sample_6.pdf",
+            "retrieved_sources": [
+                "sample_6.pdf",
+                "sample_6.pdf",
+                "sample_6.pdf",
+                "sample_6.pdf"
+            ],
+            "retrieved_pages": [
+                2,
+                15,
+                10,
+                20
+            ],
+            "distances": [
+                0.2902487516403198,
+                0.30072832107543945,
+                0.3082616329193115,
+                0.3052317500114441
+            ],
+            "precision_at_k": 1.0,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "expected_source_found": true
+        },
+        {
+            "id": 22,
+            "question": "What are the monthly and annual credit limits for a Minimum KYC account?",
+            "expected_source": "sample_6.pdf",
+            "retrieved_sources": [
+                "sample_6.pdf",
+                "sample_6.pdf",
+                "sample_6.pdf",
+                "sample_6.pdf"
+            ],
+            "retrieved_pages": [
+                12,
+                19,
+                1,
+                21
+            ],
+            "distances": [
+                0.44276463985443115,
+                0.4311232566833496,
+                0.36420178413391113,
+                0.4121147394180298
+            ],
+            "precision_at_k": 1.0,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "expected_source_found": true
+        },
+        {
+            "id": 23,
+            "question": "What documents and equipment are required for FinBase Video KYC?",
+            "expected_source": "sample_6.pdf",
+            "retrieved_sources": [
+                "sample_6.pdf",
+                "sample_6.pdf",
+                "sample_6.pdf",
+                "sample_6.pdf"
+            ],
+            "retrieved_pages": [
+                11,
+                21,
+                18,
+                13
+            ],
+            "distances": [
+                0.3628290891647339,
+                0.35563981533050537,
+                0.35570621490478516,
+                0.3630182147026062
+            ],
+            "precision_at_k": 1.0,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "expected_source_found": true
+        },
+        {
+            "id": 24,
+            "question": "When does a FinBase account become inactive and when does it become dormant?",
+            "expected_source": "sample_6.pdf",
+            "retrieved_sources": [
+                "sample_6.pdf",
+                "sample_6.pdf",
+                "sample_6.pdf",
+                "sample_6.pdf"
+            ],
+            "retrieved_pages": [
+                18,
+                8,
+                13,
+                23
+            ],
+            "distances": [
+                0.36250269412994385,
+                0.37756454944610596,
+                0.37273645401000977,
+                0.3635932207107544
+            ],
+            "precision_at_k": 1.0,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0,
+            "expected_source_found": true
+        },
+        {
+            "id": 25,
+            "question": "What is the date of birth of FinBase's CEO?",
+            "expected_source": null,
+            "retrieved_sources": [
+                "sample_1.pdf",
+                "sample_2.pdf",
+                "sample_4.pdf",
+                "sample_3.pdf"
+            ],
+            "distances": [
+                0.5481273531913757,
+                null,
+                0.5574102401733398,
+                null
+            ],
+            "nearest_distance": 0.5481273531913757,
+            "passes_distance_threshold": false,
+            "unsupported_query": true
+        }
+    ]
+}

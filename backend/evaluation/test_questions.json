@@ -21,7 +21,7 @@
     "question": "What happens if a customer closes an FD prematurely?",
     "expected_answer": "A 1% deduction is applied to the applicable interest rate. If the FD is closed within 7 days, no interest is paid.",
     "expected_source": "sample_1.pdf",
-    "expected_pages": [],
+    "expected_pages": [2],
     "answerable": true
   },
   {
@@ -125,7 +125,7 @@
     "question": "What fee does FinBase charge for cash withdrawals from a savings account at an ATM after the free monthly withdrawal allowance is exhausted?",
     "expected_answer": "A fee of ₹21 plus 18% GST is charged for each withdrawal after the applicable free withdrawal allowance.",
     "expected_source": "sample_4.pdf",
-    "expected_pages": [],
+    "expected_pages": [2],
     "answerable": true
   },
   {

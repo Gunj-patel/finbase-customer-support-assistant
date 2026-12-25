@@ -11,9 +11,8 @@ VECTOR_STORE_DIR = BACKEND_DIR / "vector_store"
 
 test_questions = {
     3: "What happens if a customer closes an FD prematurely?",
-    5: "What is the standard daily UPI payment limit?",
     16: "What fee does FinBase charge for cash withdrawals from a savings account at an ATM after the free monthly withdrawal allowance is exhausted?",
-    22: "What are the monthly and annual credit limits for a Minimum KYC account?"
+    25: "What is the date of birth of FinBase's CEO?"
 }
 
 for question_id, question in test_questions.items():
@@ -32,7 +31,34 @@ for question_id, question in test_questions.items():
         print(f"\n--- RESULT {rank} ---")
         print("Source:", chunk["metadata"].get("source"))
         print("Page:", chunk["metadata"].get("page"))
-        print("Distance:", round(chunk["distance"], 4))
+
+        distance = chunk.get("distance")
+        print(
+            "Vector Distance:",
+            round(distance, 4) if distance is not None else "BM25-only"
+        )
+
+        retrieval_score = chunk.get("retrieval_score")
+        print(
+            "RRF Score:",
+            round(retrieval_score, 6)
+            if retrieval_score is not None else "N/A"
+        )
+
+        bm25_score = chunk.get("bm25_score")
+        print(
+            "BM25 Score:",
+            round(bm25_score, 4)
+            if bm25_score is not None else "N/A"
+        )
+
+        rerank_score = chunk.get("rerank_score")
+        print(
+            "Cross-Encoder Score:",
+            round(rerank_score, 4)
+            if rerank_score is not None else "N/A"
+        )
+
         print("Content:")
-        print(chunk["content"][:1200])
+        print(chunk["content"][:1000])
         print("-" * 60)

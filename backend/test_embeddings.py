@@ -1,49 +1,68 @@
 
-from pathlib import Path
+import numpy as np
+from unittest.mock import MagicMock, patch
 
-from app.services.document_loader import load_documents
-from app.services.chunking import create_chunks
-from app.services.embeddings import (
-    generate_embeddings,
-    generate_query_embedding
-)
+# Prevent the real SentenceTransformer model from loading.
+with patch("sentence_transformers.SentenceTransformer") as mock_constructor:
+    mock_constructor.return_value = MagicMock()
 
-
-BASE_DIR = Path(__file__).resolve().parent
-DATA_DIR = BASE_DIR / "data"
+    from app.services import embeddings
 
 
-# Step 1: Load PDFs
-documents = load_documents(str(DATA_DIR))
+def test_generate_embeddings_returns_empty_list():
+    assert embeddings.generate_embeddings([]) == []
 
-# Step 2: Create chunks
-chunks = create_chunks(documents)
 
-# Step 3: Generate embeddings for a small sample
-sample_chunks = chunks[:5]
+@patch("app.services.embeddings.model")
+def test_generate_embeddings_returns_vectors(mock_model):
+    mock_model.encode.return_value = np.array([
+        [0.1, 0.2, 0.3],
+        [0.4, 0.5, 0.6]
+    ])
 
-embedded_chunks = generate_embeddings(sample_chunks)
+    chunks = [
+        {
+            "page_content": "Fixed deposit information.",
+            "metadata": {"source": "sample_1.pdf", "page": 1}
+        },
+        {
+            "page_content": "Savings account information.",
+            "metadata": {"source": "sample_2.pdf", "page": 2}
+        }
+    ]
 
-print("\n========== EMBEDDING RESULTS ==========")
+    results = embeddings.generate_embeddings(chunks)
 
-print("Sample chunks:", len(embedded_chunks))
+    assert len(results) == 2
+    assert results[0]["embedding"] == [0.1, 0.2, 0.3]
+    assert results[1]["embedding"] == [0.4, 0.5, 0.6]
+    assert results[0]["metadata"]["source"] == "sample_1.pdf"
 
-first_embedding = embedded_chunks[0]["embedding"]
 
-print("Vector dimensions:", len(first_embedding))
-print("First 10 vector values:", first_embedding[:10])
+@patch("app.services.embeddings.model")
+def test_generate_query_embedding_returns_vector(mock_model):
+    mock_model.encode.return_value = np.array([0.1, 0.2, 0.3])
 
-print("\nSource:", embedded_chunks[0]["metadata"]["source"])
-print("Page:", embedded_chunks[0]["metadata"]["page"])
+    result = embeddings.generate_query_embedding(
+        "What is the fixed deposit interest rate?"
+    )
 
-# Step 4: Test customer question embedding
-question = "What is the interest rate for senior citizens?"
+    assert result == [0.1, 0.2, 0.3]
+    mock_model.encode.assert_called_once()
 
-query_vector = generate_query_embedding(question)
 
-print("\n========== QUERY EMBEDDING ==========")
+@patch("app.services.embeddings.model")
+def test_generate_embeddings_uses_normalization(mock_model):
+    mock_model.encode.return_value = np.array([[0.1, 0.2, 0.3]])
 
-print("Question:", question)
-print("Query vector dimensions:", len(query_vector))
+    embeddings.generate_embeddings([
+        {
+            "page_content": "Test content.",
+            "metadata": {"source": "sample_1.pdf", "page": 1}
+        }
+    ])
 
-print("\nEmbedding test completed successfully!")
+    _, kwargs = mock_model.encode.call_args
+
+    assert kwargs["normalize_embeddings"] is True
+    assert kwargs["convert_to_numpy"] is True

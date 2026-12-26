@@ -1,35 +1,67 @@
 
-from pathlib import Path
-
-from app.services.document_loader import load_documents
 from app.services.chunking import create_chunks
 
-BASE_DIR = Path(__file__).resolve().parent
-DATA_DIR = BASE_DIR / "data"
 
-# Step 1: Extract text from PDFs
-documents = load_documents(str(DATA_DIR))
+def test_create_chunks_returns_empty_list():
+    assert create_chunks([]) == []
 
-# Step 2: Convert extracted pages into chunks
-chunks = create_chunks(documents)
 
-print("\n========== CHUNKING RESULTS ==========")
+def test_create_chunks_preserves_metadata():
+    documents = [
+        {
+            "page_content": "FinBase offers fixed deposits to customers.",
+            "metadata": {
+                "source": "sample_1.pdf",
+                "page": 2,
+                "total_pages": 20
+            }
+        }
+    ]
 
-print(f"Total pages: {len(documents)}")
-print(f"Total chunks: {len(chunks)}")
+    chunks = create_chunks(documents)
 
-print("\n========== FIRST 5 CHUNKS ==========")
+    assert len(chunks) >= 1
+    assert chunks[0]["metadata"]["source"] == "sample_1.pdf"
+    assert chunks[0]["metadata"]["page"] == 2
+    assert chunks[0]["metadata"]["total_pages"] == 20
+    assert chunks[0]["metadata"]["chunk_index"] == 0
 
-for index, chunk in enumerate(chunks[:5]):
 
-    print(f"\nChunk {index + 1}")
+def test_create_chunks_respects_chunk_size():
+    documents = [
+        {
+            "page_content": "FinBase financial services information. " * 100,
+            "metadata": {
+                "source": "sample_1.pdf",
+                "page": 1,
+                "total_pages": 10
+            }
+        }
+    ]
 
-    print("Source:", chunk["metadata"]["source"])
-    print("Page:", chunk["metadata"]["page"])
-    print("Chunk index:", chunk["metadata"]["chunk_index"])
-    print("Characters:", len(chunk["page_content"]))
+    chunks = create_chunks(documents)
 
-    print("Text preview:")
-    print(chunk["page_content"][:300])
+    assert len(chunks) > 1
+    assert all(len(chunk["page_content"]) <= 700 for chunk in chunks)
 
-print("\n========== CHUNKING COMPLETED ==========")
+
+def test_chunk_indexes_are_sequential():
+    documents = [
+        {
+            "page_content": "Customer banking information. " * 100,
+            "metadata": {
+                "source": "sample_2.pdf",
+                "page": 3,
+                "total_pages": 10
+            }
+        }
+    ]
+
+    chunks = create_chunks(documents)
+
+    indexes = [
+        chunk["metadata"]["chunk_index"]
+        for chunk in chunks
+    ]
+
+    assert indexes == list(range(len(chunks)))

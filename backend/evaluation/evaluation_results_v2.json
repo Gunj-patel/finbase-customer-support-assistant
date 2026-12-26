@@ -3,25 +3,16 @@
         "total_questions": 25,
         "answerable_questions": 24,
         "unsupported_questions": 1,
-        "document_precision_at_4": 1.0,
+        "document_precision_at_4": 0.9896,
         "document_recall_at_4": 1.0,
         "document_mean_reciprocal_rank": 1.0,
         "page_evaluated_questions": 2,
-        "page_precision_at_4": 1.0,
+        "page_precision_at_4": 0.25,
         "page_recall_at_4": 1.0,
         "page_mean_reciprocal_rank": 1.0,
-        "unsupported_questions_with_candidates": 0,
-        "cross_encoder_score_analysis": {
-            "answerable_questions_with_scores": 24,
-            "unsupported_questions_with_scores": 0,
-            "answerable_best_score_min": 2.3311,
-            "answerable_best_score_max": 10.5159,
-            "answerable_best_score_mean": 6.8881,
-            "unsupported_best_score_min": null,
-            "unsupported_best_score_max": null,
-            "unsupported_best_score_mean": null
-        },
-        "evaluation_type": "Document-level, annotated page-level, and Cross-Encoder score evaluation",
+        "unsupported_questions_with_candidates": 1,
+        "evaluation_type": "Hybrid dense and BM25 retrieval with Reciprocal Rank Fusion and annotated page-level evaluation",
+        "precision_denominator": 4,
         "top_k": 4
     },
     "question_results": [
@@ -33,7 +24,6 @@
                 "sample_1.pdf"
             ],
             "expected_pages": [],
-            "best_rerank_score": 9.022783279418945,
             "retrieved_chunks": [
                 {
                     "rank": 1,
@@ -41,35 +31,31 @@
                     "page": 8,
                     "distance": 0.36918365955352783,
                     "retrieval_score": 0.032018442622950824,
-                    "bm25_score": 24.448930900635844,
-                    "rerank_score": 9.022783279418945
+                    "bm25_score": 24.448930900635844
                 },
                 {
                     "rank": 2,
                     "document": "sample_1.pdf",
-                    "page": 2,
-                    "distance": 0.2702818512916565,
-                    "retrieval_score": 0.03047794966520434,
-                    "bm25_score": 20.68451730642812,
-                    "rerank_score": 8.317639350891113
+                    "page": 16,
+                    "distance": 0.36559104919433594,
+                    "retrieval_score": 0.031746031746031744,
+                    "bm25_score": 21.7021788021247
                 },
                 {
                     "rank": 3,
                     "document": "sample_1.pdf",
-                    "page": 16,
-                    "distance": 0.36559104919433594,
-                    "retrieval_score": 0.031746031746031744,
-                    "bm25_score": 21.7021788021247,
-                    "rerank_score": 7.713242530822754
+                    "page": 11,
+                    "distance": 0.37119728326797485,
+                    "retrieval_score": 0.031054405392392875,
+                    "bm25_score": 21.7021788021247
                 },
                 {
                     "rank": 4,
                     "document": "sample_1.pdf",
-                    "page": 18,
-                    "distance": 0.37121129035949707,
-                    "retrieval_score": 0.029411764705882353,
-                    "bm25_score": 21.132241943423516,
-                    "rerank_score": 7.699997425079346
+                    "page": 21,
+                    "distance": 0.3699074983596802,
+                    "retrieval_score": 0.031009615384615385,
+                    "bm25_score": 21.7021788021247
                 }
             ],
             "metrics": {
@@ -92,25 +78,22 @@
                 "sample_1.pdf"
             ],
             "expected_pages": [],
-            "best_rerank_score": 7.190104007720947,
             "retrieved_chunks": [
                 {
                     "rank": 1,
                     "document": "sample_1.pdf",
-                    "page": 19,
-                    "distance": 0.3206711411476135,
-                    "retrieval_score": 0.032266458495966696,
-                    "bm25_score": 25.560826186127926,
-                    "rerank_score": 7.190104007720947
+                    "page": 9,
+                    "distance": 0.3233131766319275,
+                    "retrieval_score": 0.03252247488101534,
+                    "bm25_score": 25.560826186127926
                 },
                 {
                     "rank": 2,
                     "document": "sample_1.pdf",
-                    "page": 24,
-                    "distance": 0.32998645305633545,
-                    "retrieval_score": 0.03149801587301587,
-                    "bm25_score": 25.560826186127926,
-                    "rerank_score": 7.178216934204102
+                    "page": 19,
+                    "distance": 0.3206711411476135,
+                    "retrieval_score": 0.032266458495966696,
+                    "bm25_score": 25.560826186127926
                 },
                 {
                     "rank": 3,
@@ -118,17 +101,15 @@
                     "page": 14,
                     "distance": 0.3319932818412781,
                     "retrieval_score": 0.031754032258064516,
-                    "bm25_score": 25.560826186127926,
-                    "rerank_score": 7.1360344886779785
+                    "bm25_score": 25.560826186127926
                 },
                 {
                     "rank": 4,
                     "document": "sample_1.pdf",
-                    "page": 9,
-                    "distance": 0.3233131766319275,
-                    "retrieval_score": 0.03252247488101534,
-                    "bm25_score": 25.560826186127926,
-                    "rerank_score": 7.107977867126465
+                    "page": 24,
+                    "distance": 0.32998645305633545,
+                    "retrieval_score": 0.03149801587301587,
+                    "bm25_score": 25.560826186127926
                 }
             ],
             "metrics": {
@@ -153,16 +134,38 @@
             "expected_pages": [
                 2
             ],
-            "best_rerank_score": 3.922947883605957,
             "retrieved_chunks": [
                 {
                     "rank": 1,
                     "document": "sample_1.pdf",
                     "page": 2,
-                    "distance": 0.6016910672187805,
-                    "retrieval_score": 0.03252247488101534,
-                    "bm25_score": 15.141367070537367,
-                    "rerank_score": 3.922947883605957
+                    "distance": null,
+                    "retrieval_score": 0.01639344262295082,
+                    "bm25_score": 15.141367070537367
+                },
+                {
+                    "rank": 2,
+                    "document": "sample_1.pdf",
+                    "page": 11,
+                    "distance": null,
+                    "retrieval_score": 0.015384615384615385,
+                    "bm25_score": 9.182303068202177
+                },
+                {
+                    "rank": 3,
+                    "document": "sample_1.pdf",
+                    "page": 16,
+                    "distance": null,
+                    "retrieval_score": 0.015151515151515152,
+                    "bm25_score": 9.182303068202177
+                },
+                {
+                    "rank": 4,
+                    "document": "sample_1.pdf",
+                    "page": 21,
+                    "distance": null,
+                    "retrieval_score": 0.014925373134328358,
+                    "bm25_score": 9.182303068202177
                 }
             ],
             "metrics": {
@@ -170,11 +173,14 @@
                 "recall_at_4": 1.0,
                 "reciprocal_rank": 1.0,
                 "retrieved_sources": [
+                    "sample_1.pdf",
+                    "sample_1.pdf",
+                    "sample_1.pdf",
                     "sample_1.pdf"
                 ]
             },
             "page_metrics": {
-                "page_precision_at_4": 1.0,
+                "page_precision_at_4": 0.25,
                 "page_recall_at_4": 1.0,
                 "page_reciprocal_rank": 1.0,
                 "expected_pages": [
@@ -184,6 +190,18 @@
                     {
                         "document": "sample_1.pdf",
                         "page": 2
+                    },
+                    {
+                        "document": "sample_1.pdf",
+                        "page": 11
+                    },
+                    {
+                        "document": "sample_1.pdf",
+                        "page": 16
+                    },
+                    {
+                        "document": "sample_1.pdf",
+                        "page": 21
                     }
                 ]
             }
@@ -196,43 +214,38 @@
                 "sample_1.pdf"
             ],
             "expected_pages": [],
-            "best_rerank_score": 5.630139350891113,
             "retrieved_chunks": [
                 {
                     "rank": 1,
                     "document": "sample_1.pdf",
-                    "page": 2,
-                    "distance": 0.360287606716156,
-                    "retrieval_score": 0.030886196246139225,
-                    "bm25_score": 19.753616404236332,
-                    "rerank_score": 5.630139350891113
+                    "page": 20,
+                    "distance": 0.3171282410621643,
+                    "retrieval_score": 0.032018442622950824,
+                    "bm25_score": 15.920560709651275
                 },
                 {
                     "rank": 2,
                     "document": "sample_1.pdf",
-                    "page": 22,
-                    "distance": 0.35057854652404785,
-                    "retrieval_score": 0.029236022193768675,
-                    "bm25_score": 14.660001507291149,
-                    "rerank_score": 5.345992565155029
+                    "page": 15,
+                    "distance": 0.31831085681915283,
+                    "retrieval_score": 0.03200204813108039,
+                    "bm25_score": 15.920560709651275
                 },
                 {
                     "rank": 3,
                     "document": "sample_1.pdf",
-                    "page": 20,
-                    "distance": 0.3171282410621643,
-                    "retrieval_score": 0.032018442622950824,
-                    "bm25_score": 15.920560709651275,
-                    "rerank_score": 5.329853057861328
+                    "page": 10,
+                    "distance": 0.32454633712768555,
+                    "retrieval_score": 0.03200204813108039,
+                    "bm25_score": 15.920560709651275
                 },
                 {
                     "rank": 4,
                     "document": "sample_1.pdf",
-                    "page": 24,
-                    "distance": 0.3485145568847656,
-                    "retrieval_score": 0.029513888888888888,
-                    "bm25_score": 14.660001507291149,
-                    "rerank_score": 5.217997074127197
+                    "page": 2,
+                    "distance": 0.360287606716156,
+                    "retrieval_score": 0.030886196246139225,
+                    "bm25_score": 19.753616404236332
                 }
             ],
             "metrics": {
@@ -256,25 +269,22 @@
                 "sample_4.pdf"
             ],
             "expected_pages": [],
-            "best_rerank_score": 9.007909774780273,
             "retrieved_chunks": [
                 {
                     "rank": 1,
                     "document": "sample_2.pdf",
-                    "page": 18,
-                    "distance": 0.3733687996864319,
-                    "retrieval_score": 0.02938045560996381,
-                    "bm25_score": 14.802986363645335,
-                    "rerank_score": 9.007909774780273
+                    "page": 16,
+                    "distance": 0.2963111996650696,
+                    "retrieval_score": 0.032018442622950824,
+                    "bm25_score": 14.433046336630719
                 },
                 {
                     "rank": 2,
-                    "document": "sample_4.pdf",
-                    "page": 18,
-                    "distance": 0.3172726631164551,
-                    "retrieval_score": 0.02813852813852814,
-                    "bm25_score": 12.373875941240463,
-                    "rerank_score": 8.948545455932617
+                    "document": "sample_2.pdf",
+                    "page": 9,
+                    "distance": 0.29717153310775757,
+                    "retrieval_score": 0.03200204813108039,
+                    "bm25_score": 14.433046336630719
                 },
                 {
                     "rank": 3,
@@ -282,17 +292,15 @@
                     "page": 10,
                     "distance": 0.30957913398742676,
                     "retrieval_score": 0.02976190476190476,
-                    "bm25_score": 12.590392737047406,
-                    "rerank_score": 8.938791275024414
+                    "bm25_score": 12.590392737047406
                 },
                 {
                     "rank": 4,
-                    "document": "sample_4.pdf",
-                    "page": 21,
-                    "distance": 0.323452353477478,
-                    "retrieval_score": 0.026742734890354787,
-                    "bm25_score": 12.373875941240463,
-                    "rerank_score": 8.934653282165527
+                    "document": "sample_2.pdf",
+                    "page": 19,
+                    "distance": 0.3231659531593323,
+                    "retrieval_score": 0.029437229437229435,
+                    "bm25_score": 14.27791105001884
                 }
             ],
             "metrics": {
@@ -301,9 +309,9 @@
                 "reciprocal_rank": 1.0,
                 "retrieved_sources": [
                     "sample_2.pdf",
+                    "sample_2.pdf",
                     "sample_4.pdf",
-                    "sample_4.pdf",
-                    "sample_4.pdf"
+                    "sample_2.pdf"
                 ]
             }
         },
@@ -315,7 +323,6 @@
                 "sample_2.pdf"
             ],
             "expected_pages": [],
-            "best_rerank_score": 9.304713249206543,
             "retrieved_chunks": [
                 {
                     "rank": 1,
@@ -323,35 +330,31 @@
                     "page": 14,
                     "distance": 0.23311954736709595,
                     "retrieval_score": 0.03278688524590164,
-                    "bm25_score": 41.64219621424228,
-                    "rerank_score": 9.304713249206543
+                    "bm25_score": 41.64219621424228
                 },
                 {
                     "rank": 2,
                     "document": "sample_2.pdf",
-                    "page": 11,
-                    "distance": 0.31484806537628174,
-                    "retrieval_score": 0.02964254577157803,
-                    "bm25_score": 40.91387328084466,
-                    "rerank_score": 9.110610008239746
+                    "page": 19,
+                    "distance": 0.2491055727005005,
+                    "retrieval_score": 0.03125763125763126,
+                    "bm25_score": 40.91387328084466
                 },
                 {
                     "rank": 3,
                     "document": "sample_2.pdf",
-                    "page": 16,
-                    "distance": 0.26424992084503174,
-                    "retrieval_score": 0.028850145288501453,
-                    "bm25_score": 30.82324137304002,
-                    "rerank_score": 8.7940673828125
+                    "page": 12,
+                    "distance": 0.25466203689575195,
+                    "retrieval_score": 0.03125763125763126,
+                    "bm25_score": 40.91387328084466
                 },
                 {
                     "rank": 4,
                     "document": "sample_2.pdf",
-                    "page": 9,
-                    "distance": 0.26527345180511475,
-                    "retrieval_score": 0.028814262023217248,
-                    "bm25_score": 30.82324137304002,
-                    "rerank_score": 8.782055854797363
+                    "page": 1,
+                    "distance": 0.23641425371170044,
+                    "retrieval_score": 0.030621785881252923,
+                    "bm25_score": 31.402036971384955
                 }
             ],
             "metrics": {
@@ -374,43 +377,38 @@
                 "sample_2.pdf"
             ],
             "expected_pages": [],
-            "best_rerank_score": 6.970190048217773,
             "retrieved_chunks": [
                 {
                     "rank": 1,
                     "document": "sample_2.pdf",
-                    "page": 22,
-                    "distance": 0.3671058416366577,
-                    "retrieval_score": 0.027432808155699723,
-                    "bm25_score": 9.004131422214202,
-                    "rerank_score": 6.970190048217773
+                    "page": 11,
+                    "distance": 0.41769224405288696,
+                    "retrieval_score": 0.028850145288501453,
+                    "bm25_score": 9.81673188081815
                 },
                 {
                     "rank": 2,
                     "document": "sample_2.pdf",
-                    "page": 19,
-                    "distance": 0.3681133985519409,
-                    "retrieval_score": 0.027346637102734665,
-                    "bm25_score": 9.004131422214202,
-                    "rerank_score": 6.965307712554932
+                    "page": 22,
+                    "distance": 0.3671058416366577,
+                    "retrieval_score": 0.027432808155699723,
+                    "bm25_score": 9.004131422214202
                 },
                 {
                     "rank": 3,
                     "document": "sample_2.pdf",
-                    "page": 12,
-                    "distance": 0.37789130210876465,
-                    "retrieval_score": 0.027051561365286855,
-                    "bm25_score": 9.004131422214202,
-                    "rerank_score": 6.79547643661499
+                    "page": 19,
+                    "distance": 0.3681133985519409,
+                    "retrieval_score": 0.027346637102734665,
+                    "bm25_score": 9.004131422214202
                 },
                 {
                     "rank": 4,
                     "document": "sample_2.pdf",
-                    "page": 10,
-                    "distance": 0.3784334063529968,
-                    "retrieval_score": 0.026992753623188405,
-                    "bm25_score": 9.004131422214202,
-                    "rerank_score": 6.744659900665283
+                    "page": 12,
+                    "distance": 0.37789130210876465,
+                    "retrieval_score": 0.027051561365286855,
+                    "bm25_score": 9.004131422214202
                 }
             ],
             "metrics": {
@@ -433,25 +431,22 @@
                 "sample_2.pdf"
             ],
             "expected_pages": [],
-            "best_rerank_score": 5.892751693725586,
             "retrieved_chunks": [
                 {
                     "rank": 1,
                     "document": "sample_2.pdf",
-                    "page": 6,
-                    "distance": 0.37792909145355225,
-                    "retrieval_score": 0.029726775956284153,
-                    "bm25_score": 8.593416682452245,
-                    "rerank_score": 5.892751693725586
+                    "page": 2,
+                    "distance": 0.4048296809196472,
+                    "retrieval_score": 0.029910714285714284,
+                    "bm25_score": 8.593416682452245
                 },
                 {
                     "rank": 2,
                     "document": "sample_2.pdf",
-                    "page": 4,
-                    "distance": 0.39806067943573,
-                    "retrieval_score": 0.029571646010002173,
-                    "bm25_score": 8.593416682452245,
-                    "rerank_score": 5.888352394104004
+                    "page": 6,
+                    "distance": 0.37792909145355225,
+                    "retrieval_score": 0.029726775956284153,
+                    "bm25_score": 8.593416682452245
                 },
                 {
                     "rank": 3,
@@ -459,17 +454,15 @@
                     "page": 5,
                     "distance": 0.3927561044692993,
                     "retrieval_score": 0.02964254577157803,
-                    "bm25_score": 8.593416682452245,
-                    "rerank_score": 5.869086265563965
+                    "bm25_score": 8.593416682452245
                 },
                 {
                     "rank": 4,
                     "document": "sample_2.pdf",
-                    "page": 2,
-                    "distance": 0.4048296809196472,
-                    "retrieval_score": 0.029910714285714284,
-                    "bm25_score": 8.593416682452245,
-                    "rerank_score": 5.655981063842773
+                    "page": 4,
+                    "distance": 0.39806067943573,
+                    "retrieval_score": 0.029571646010002173,
+                    "bm25_score": 8.593416682452245
                 }
             ],
             "metrics": {
@@ -492,7 +485,6 @@
                 "sample_3.pdf"
             ],
             "expected_pages": [],
-            "best_rerank_score": 10.515942573547363,
             "retrieved_chunks": [
                 {
                     "rank": 1,
@@ -500,35 +492,31 @@
                     "page": 23,
                     "distance": 0.12158715724945068,
                     "retrieval_score": 0.03252247488101534,
-                    "bm25_score": 29.215461206903317,
-                    "rerank_score": 10.515942573547363
+                    "bm25_score": 29.215461206903317
                 },
                 {
                     "rank": 2,
                     "document": "sample_3.pdf",
-                    "page": 22,
-                    "distance": 0.11958515644073486,
-                    "retrieval_score": 0.031544957774465976,
-                    "bm25_score": 27.721747041319546,
-                    "rerank_score": 10.443840980529785
+                    "page": 13,
+                    "distance": 0.12331497669219971,
+                    "retrieval_score": 0.031746031746031744,
+                    "bm25_score": 27.721747041319546
                 },
                 {
                     "rank": 3,
                     "document": "sample_3.pdf",
-                    "page": 13,
-                    "distance": 0.12331497669219971,
-                    "retrieval_score": 0.031746031746031744,
-                    "bm25_score": 27.721747041319546,
-                    "rerank_score": 10.342558860778809
+                    "page": 22,
+                    "distance": 0.11958515644073486,
+                    "retrieval_score": 0.031544957774465976,
+                    "bm25_score": 27.721747041319546
                 },
                 {
                     "rank": 4,
                     "document": "sample_3.pdf",
-                    "page": 17,
-                    "distance": 0.14939016103744507,
-                    "retrieval_score": 0.029877369007803793,
-                    "bm25_score": 27.721747041319546,
-                    "rerank_score": 10.068568229675293
+                    "page": 15,
+                    "distance": 0.14526689052581787,
+                    "retrieval_score": 0.03055037313432836,
+                    "bm25_score": 27.721747041319546
                 }
             ],
             "metrics": {
@@ -551,43 +539,38 @@
                 "sample_3.pdf"
             ],
             "expected_pages": [],
-            "best_rerank_score": 4.157589435577393,
             "retrieved_chunks": [
                 {
                     "rank": 1,
                     "document": "sample_3.pdf",
-                    "page": 14,
-                    "distance": 0.45164209604263306,
-                    "retrieval_score": 0.012658227848101266,
-                    "bm25_score": null,
-                    "rerank_score": 4.157589435577393
+                    "page": 15,
+                    "distance": 0.351071298122406,
+                    "retrieval_score": 0.031024531024531024,
+                    "bm25_score": 10.421955773794707
                 },
                 {
                     "rank": 2,
                     "document": "sample_3.pdf",
-                    "page": 23,
-                    "distance": 0.4377084970474243,
-                    "retrieval_score": 0.013157894736842105,
-                    "bm25_score": null,
-                    "rerank_score": 4.037672996520996
+                    "page": 17,
+                    "distance": 0.35320061445236206,
+                    "retrieval_score": 0.03055037313432836,
+                    "bm25_score": 10.421955773794707
                 },
                 {
                     "rank": 3,
                     "document": "sample_3.pdf",
-                    "page": 21,
-                    "distance": 0.4379909038543701,
-                    "retrieval_score": 0.01282051282051282,
-                    "bm25_score": null,
-                    "rerank_score": 4.016068458557129
+                    "page": 10,
+                    "distance": 0.3887825012207031,
+                    "retrieval_score": 0.030117753623188408,
+                    "bm25_score": 10.421955773794707
                 },
                 {
                     "rank": 4,
                     "document": "sample_3.pdf",
-                    "page": 22,
-                    "distance": 0.4041776657104492,
-                    "retrieval_score": 0.028790389395194696,
-                    "bm25_score": 10.421955773794707,
-                    "rerank_score": 3.206360340118408
+                    "page": 18,
+                    "distance": 0.3699214458465576,
+                    "retrieval_score": 0.02967032967032967,
+                    "bm25_score": 10.273165406671797
                 }
             ],
             "metrics": {
@@ -610,43 +593,38 @@
                 "sample_3.pdf"
             ],
             "expected_pages": [],
-            "best_rerank_score": 9.187379837036133,
             "retrieved_chunks": [
                 {
                     "rank": 1,
                     "document": "sample_3.pdf",
-                    "page": 13,
-                    "distance": 0.28690510988235474,
+                    "page": 22,
+                    "distance": 0.23475253582000732,
                     "retrieval_score": 0.030017921146953404,
-                    "bm25_score": 25.27501475596609,
-                    "rerank_score": 9.187379837036133
+                    "bm25_score": 24.2216866876906
                 },
                 {
                     "rank": 2,
                     "document": "sample_3.pdf",
-                    "page": 21,
-                    "distance": 0.2784884572029114,
-                    "retrieval_score": 0.02967032967032967,
-                    "bm25_score": 25.27501475596609,
-                    "rerank_score": 9.136484146118164
+                    "page": 13,
+                    "distance": 0.28690510988235474,
+                    "retrieval_score": 0.030017921146953404,
+                    "bm25_score": 25.27501475596609
                 },
                 {
                     "rank": 3,
                     "document": "sample_3.pdf",
-                    "page": 23,
-                    "distance": 0.28258466720581055,
-                    "retrieval_score": 0.029236022193768675,
-                    "bm25_score": 25.27501475596609,
-                    "rerank_score": 9.112646102905273
+                    "page": 26,
+                    "distance": 0.23406696319580078,
+                    "retrieval_score": 0.029906956136464335,
+                    "bm25_score": 24.2216866876906
                 },
                 {
                     "rank": 4,
                     "document": "sample_3.pdf",
-                    "page": 9,
-                    "distance": 0.33065539598464966,
-                    "retrieval_score": 0.029051670471052088,
-                    "bm25_score": 28.238697922129546,
-                    "rerank_score": 9.04564380645752
+                    "page": 14,
+                    "distance": 0.24360430240631104,
+                    "retrieval_score": 0.029709507042253523,
+                    "bm25_score": 24.2216866876906
                 }
             ],
             "metrics": {
@@ -669,43 +647,38 @@
                 "sample_3.pdf"
             ],
             "expected_pages": [],
-            "best_rerank_score": 7.051608085632324,
             "retrieved_chunks": [
                 {
                     "rank": 1,
                     "document": "sample_3.pdf",
-                    "page": 14,
-                    "distance": 0.29986417293548584,
-                    "retrieval_score": 0.030679156908665108,
-                    "bm25_score": 18.559154085927872,
-                    "rerank_score": 7.051608085632324
+                    "page": 10,
+                    "distance": 0.28556519746780396,
+                    "retrieval_score": 0.031024531024531024,
+                    "bm25_score": 18.399515358879956
                 },
                 {
                     "rank": 2,
                     "document": "sample_3.pdf",
-                    "page": 22,
-                    "distance": 0.29436707496643066,
-                    "retrieval_score": 0.030117753623188408,
-                    "bm25_score": 18.559154085927872,
-                    "rerank_score": 7.045567989349365
+                    "page": 20,
+                    "distance": 0.27777862548828125,
+                    "retrieval_score": 0.030886196246139225,
+                    "bm25_score": 18.399515358879956
                 },
                 {
                     "rank": 3,
                     "document": "sample_3.pdf",
-                    "page": 24,
-                    "distance": 0.28826433420181274,
-                    "retrieval_score": 0.030536130536130537,
-                    "bm25_score": 18.559154085927872,
-                    "rerank_score": 6.651556015014648
+                    "page": 17,
+                    "distance": 0.29292523860931396,
+                    "retrieval_score": 0.030834914611005692,
+                    "bm25_score": 18.559154085927872
                 },
                 {
                     "rank": 4,
                     "document": "sample_3.pdf",
-                    "page": 17,
-                    "distance": 0.29292523860931396,
-                    "retrieval_score": 0.030834914611005692,
-                    "bm25_score": 18.559154085927872,
-                    "rerank_score": 5.5348100662231445
+                    "page": 19,
+                    "distance": 0.28961652517318726,
+                    "retrieval_score": 0.030798389007344232,
+                    "bm25_score": 18.559154085927872
                 }
             ],
             "metrics": {
@@ -728,43 +701,38 @@
                 "sample_4.pdf"
             ],
             "expected_pages": [],
-            "best_rerank_score": 7.571930408477783,
             "retrieved_chunks": [
                 {
                     "rank": 1,
                     "document": "sample_4.pdf",
-                    "page": 9,
-                    "distance": 0.3047618269920349,
+                    "page": 1,
+                    "distance": 0.20810586214065552,
                     "retrieval_score": 0.03252247488101534,
-                    "bm25_score": 24.962827251253387,
-                    "rerank_score": 7.571930408477783
+                    "bm25_score": 22.058131679376054
                 },
                 {
                     "rank": 2,
                     "document": "sample_4.pdf",
-                    "page": 1,
-                    "distance": 0.20810586214065552,
+                    "page": 9,
+                    "distance": 0.3047618269920349,
                     "retrieval_score": 0.03252247488101534,
-                    "bm25_score": 22.058131679376054,
-                    "rerank_score": 6.559980392456055
+                    "bm25_score": 24.962827251253387
                 },
                 {
                     "rank": 3,
                     "document": "sample_4.pdf",
-                    "page": 17,
-                    "distance": 0.3964899778366089,
-                    "retrieval_score": 0.027031963470319637,
-                    "bm25_score": 17.506978126344144,
-                    "rerank_score": 5.517082691192627
+                    "page": 15,
+                    "distance": 0.4463491439819336,
+                    "retrieval_score": 0.02886002886002886,
+                    "bm25_score": 20.77276588066532
                 },
                 {
                     "rank": 4,
                     "document": "sample_4.pdf",
-                    "page": 22,
-                    "distance": 0.37999194860458374,
-                    "retrieval_score": 0.027479766610201392,
-                    "bm25_score": 17.506978126344144,
-                    "rerank_score": 5.437155723571777
+                    "page": 10,
+                    "distance": 0.36878466606140137,
+                    "retrieval_score": 0.028814262023217248,
+                    "bm25_score": 17.506978126344144
                 }
             ],
             "metrics": {
@@ -787,16 +755,14 @@
                 "sample_4.pdf"
             ],
             "expected_pages": [],
-            "best_rerank_score": 4.072925567626953,
             "retrieved_chunks": [
                 {
                     "rank": 1,
                     "document": "sample_4.pdf",
-                    "page": 24,
-                    "distance": 0.3852947950363159,
-                    "retrieval_score": 0.029631255487269532,
-                    "bm25_score": 15.893803174561016,
-                    "rerank_score": 4.072925567626953
+                    "page": 14,
+                    "distance": 0.3840271830558777,
+                    "retrieval_score": 0.030776515151515152,
+                    "bm25_score": 15.893803174561016
                 },
                 {
                     "rank": 2,
@@ -804,8 +770,7 @@
                     "page": 11,
                     "distance": 0.3895077109336853,
                     "retrieval_score": 0.03021353930031804,
-                    "bm25_score": 15.893803174561016,
-                    "rerank_score": 4.053156852722168
+                    "bm25_score": 15.893803174561016
                 },
                 {
                     "rank": 3,
@@ -813,17 +778,15 @@
                     "page": 19,
                     "distance": 0.38851702213287354,
                     "retrieval_score": 0.02964426877470356,
-                    "bm25_score": 15.893803174561016,
-                    "rerank_score": 4.048798084259033
+                    "bm25_score": 15.893803174561016
                 },
                 {
                     "rank": 4,
                     "document": "sample_4.pdf",
-                    "page": 12,
-                    "distance": 0.39275360107421875,
-                    "retrieval_score": 0.029206349206349208,
-                    "bm25_score": 15.893803174561016,
-                    "rerank_score": 4.044293403625488
+                    "page": 24,
+                    "distance": 0.3852947950363159,
+                    "retrieval_score": 0.029631255487269532,
+                    "bm25_score": 15.893803174561016
                 }
             ],
             "metrics": {
@@ -846,7 +809,6 @@
                 "sample_4.pdf"
             ],
             "expected_pages": [],
-            "best_rerank_score": 2.3310866355895996,
             "retrieved_chunks": [
                 {
                     "rank": 1,
@@ -854,15 +816,41 @@
                     "page": 2,
                     "distance": 0.4513815641403198,
                     "retrieval_score": 0.03278688524590164,
-                    "bm25_score": 14.799205275204745,
-                    "rerank_score": 2.3310866355895996
+                    "bm25_score": 14.799205275204745
+                },
+                {
+                    "rank": 2,
+                    "document": "sample_2.pdf",
+                    "page": 8,
+                    "distance": 0.5614242553710938,
+                    "retrieval_score": 0.02964254577157803,
+                    "bm25_score": 11.67049426366806
+                },
+                {
+                    "rank": 3,
+                    "document": "sample_4.pdf",
+                    "page": 23,
+                    "distance": 0.5262342691421509,
+                    "retrieval_score": 0.016129032258064516,
+                    "bm25_score": null
+                },
+                {
+                    "rank": 4,
+                    "document": "sample_4.pdf",
+                    "page": 21,
+                    "distance": 0.5277096629142761,
+                    "retrieval_score": 0.015873015873015872,
+                    "bm25_score": null
                 }
             ],
             "metrics": {
-                "precision_at_4": 1.0,
+                "precision_at_4": 0.75,
                 "recall_at_4": 1.0,
                 "reciprocal_rank": 1.0,
                 "retrieved_sources": [
+                    "sample_4.pdf",
+                    "sample_2.pdf",
+                    "sample_4.pdf",
                     "sample_4.pdf"
                 ]
             }
@@ -877,7 +865,6 @@
             "expected_pages": [
                 2
             ],
-            "best_rerank_score": 5.368465423583984,
             "retrieved_chunks": [
                 {
                     "rank": 1,
@@ -885,8 +872,31 @@
                     "page": 2,
                     "distance": 0.4398907423019409,
                     "retrieval_score": 0.029906956136464335,
-                    "bm25_score": 34.51028912993215,
-                    "rerank_score": 5.368465423583984
+                    "bm25_score": 34.51028912993215
+                },
+                {
+                    "rank": 2,
+                    "document": "sample_4.pdf",
+                    "page": 22,
+                    "distance": 0.42553603649139404,
+                    "retrieval_score": 0.025124843945068663,
+                    "bm25_score": 17.575927993563532
+                },
+                {
+                    "rank": 3,
+                    "document": "sample_4.pdf",
+                    "page": 10,
+                    "distance": 0.44565701484680176,
+                    "retrieval_score": 0.024891774891774892,
+                    "bm25_score": 17.575927993563532
+                },
+                {
+                    "rank": 4,
+                    "document": "sample_4.pdf",
+                    "page": 15,
+                    "distance": 0.4413638114929199,
+                    "retrieval_score": 0.02478580171358629,
+                    "bm25_score": 17.575927993563532
                 }
             ],
             "metrics": {
@@ -894,11 +904,14 @@
                 "recall_at_4": 1.0,
                 "reciprocal_rank": 1.0,
                 "retrieved_sources": [
+                    "sample_4.pdf",
+                    "sample_4.pdf",
+                    "sample_4.pdf",
                     "sample_4.pdf"
                 ]
             },
             "page_metrics": {
-                "page_precision_at_4": 1.0,
+                "page_precision_at_4": 0.25,
                 "page_recall_at_4": 1.0,
                 "page_reciprocal_rank": 1.0,
                 "expected_pages": [
@@ -908,6 +921,18 @@
                     {
                         "document": "sample_4.pdf",
                         "page": 2
+                    },
+                    {
+                        "document": "sample_4.pdf",
+                        "page": 22
+                    },
+                    {
+                        "document": "sample_4.pdf",
+                        "page": 10
+                    },
+                    {
+                        "document": "sample_4.pdf",
+                        "page": 15
                     }
                 ]
             }
@@ -920,43 +945,38 @@
                 "sample_5.pdf"
             ],
             "expected_pages": [],
-            "best_rerank_score": 3.7556114196777344,
             "retrieved_chunks": [
                 {
                     "rank": 1,
                     "document": "sample_5.pdf",
-                    "page": 11,
-                    "distance": 0.43206870555877686,
-                    "retrieval_score": 0.02844163539403516,
-                    "bm25_score": 15.939578235974496,
-                    "rerank_score": 3.7556114196777344
+                    "page": 26,
+                    "distance": 0.40991514921188354,
+                    "retrieval_score": 0.030309988518943745,
+                    "bm25_score": 13.643878853455309
                 },
                 {
                     "rank": 2,
                     "document": "sample_5.pdf",
-                    "page": 14,
-                    "distance": 0.42176544666290283,
-                    "retrieval_score": 0.029827662395050816,
-                    "bm25_score": 15.939578235974496,
-                    "rerank_score": 3.730247735977173
+                    "page": 21,
+                    "distance": 0.41238605976104736,
+                    "retrieval_score": 0.030309988518943745,
+                    "bm25_score": 15.939578235974496
                 },
                 {
                     "rank": 3,
                     "document": "sample_5.pdf",
-                    "page": 21,
-                    "distance": 0.41238605976104736,
-                    "retrieval_score": 0.030309988518943745,
-                    "bm25_score": 15.939578235974496,
-                    "rerank_score": 3.7101199626922607
+                    "page": 14,
+                    "distance": 0.42176544666290283,
+                    "retrieval_score": 0.029827662395050816,
+                    "bm25_score": 15.939578235974496
                 },
                 {
                     "rank": 4,
                     "document": "sample_5.pdf",
-                    "page": 16,
-                    "distance": 0.42752301692962646,
-                    "retrieval_score": 0.028693528693528692,
-                    "bm25_score": 15.939578235974496,
-                    "rerank_score": 3.706141948699951
+                    "page": 2,
+                    "distance": 0.408522367477417,
+                    "retrieval_score": 0.029709507042253523,
+                    "bm25_score": 13.04269721763
                 }
             ],
             "metrics": {
@@ -979,43 +999,38 @@
                 "sample_5.pdf"
             ],
             "expected_pages": [],
-            "best_rerank_score": 9.315279006958008,
             "retrieved_chunks": [
                 {
                     "rank": 1,
                     "document": "sample_5.pdf",
-                    "page": 23,
-                    "distance": 0.2037544846534729,
-                    "retrieval_score": 0.030679156908665108,
-                    "bm25_score": 27.998767433347087,
-                    "rerank_score": 9.315279006958008
+                    "page": 11,
+                    "distance": 0.223099946975708,
+                    "retrieval_score": 0.031544957774465976,
+                    "bm25_score": 29.493566283617422
                 },
                 {
                     "rank": 2,
                     "document": "sample_5.pdf",
-                    "page": 13,
-                    "distance": 0.21320486068725586,
-                    "retrieval_score": 0.030834914611005692,
-                    "bm25_score": 27.998767433347087,
-                    "rerank_score": 9.30911636352539
+                    "page": 19,
+                    "distance": 0.2165730595588684,
+                    "retrieval_score": 0.03149801587301587,
+                    "bm25_score": 29.493566283617422
                 },
                 {
                     "rank": 3,
                     "document": "sample_5.pdf",
-                    "page": 18,
-                    "distance": 0.2183159589767456,
-                    "retrieval_score": 0.030117753623188408,
-                    "bm25_score": 27.998767433347087,
-                    "rerank_score": 9.268025398254395
+                    "page": 13,
+                    "distance": 0.21320486068725586,
+                    "retrieval_score": 0.030834914611005692,
+                    "bm25_score": 27.998767433347087
                 },
                 {
                     "rank": 4,
                     "document": "sample_5.pdf",
-                    "page": 16,
-                    "distance": 0.2299940586090088,
-                    "retrieval_score": 0.03036576949620428,
-                    "bm25_score": 29.493566283617422,
-                    "rerank_score": 8.87558364868164
+                    "page": 14,
+                    "distance": 0.22936654090881348,
+                    "retrieval_score": 0.030834914611005692,
+                    "bm25_score": 29.493566283617422
                 }
             ],
             "metrics": {
@@ -1038,43 +1053,38 @@
                 "sample_5.pdf"
             ],
             "expected_pages": [],
-            "best_rerank_score": 3.3843283653259277,
             "retrieved_chunks": [
                 {
                     "rank": 1,
                     "document": "sample_5.pdf",
-                    "page": 16,
-                    "distance": 0.3412480354309082,
-                    "retrieval_score": 0.030536130536130537,
-                    "bm25_score": 19.57827296745885,
-                    "rerank_score": 3.3843283653259277
+                    "page": 11,
+                    "distance": 0.3377419114112854,
+                    "retrieval_score": 0.031746031746031744,
+                    "bm25_score": 19.57827296745885
                 },
                 {
                     "rank": 2,
                     "document": "sample_5.pdf",
-                    "page": 20,
-                    "distance": 0.3400024175643921,
-                    "retrieval_score": 0.030776515151515152,
-                    "bm25_score": 19.57827296745885,
-                    "rerank_score": 3.377307415008545
+                    "page": 21,
+                    "distance": 0.331180214881897,
+                    "retrieval_score": 0.03131881575727918,
+                    "bm25_score": 19.57827296745885
                 },
                 {
                     "rank": 3,
                     "document": "sample_5.pdf",
-                    "page": 15,
-                    "distance": 0.34093278646469116,
-                    "retrieval_score": 0.031009615384615385,
-                    "bm25_score": 19.57827296745885,
-                    "rerank_score": 3.3720808029174805
+                    "page": 3,
+                    "distance": 0.3860260248184204,
+                    "retrieval_score": 0.031099324975891997,
+                    "bm25_score": 21.68744652642804
                 },
                 {
                     "rank": 4,
                     "document": "sample_5.pdf",
-                    "page": 21,
-                    "distance": 0.331180214881897,
-                    "retrieval_score": 0.03131881575727918,
-                    "bm25_score": 19.57827296745885,
-                    "rerank_score": 3.357696056365967
+                    "page": 10,
+                    "distance": 0.34156328439712524,
+                    "retrieval_score": 0.031054405392392875,
+                    "bm25_score": 19.57827296745885
                 }
             ],
             "metrics": {
@@ -1097,16 +1107,14 @@
                 "sample_5.pdf"
             ],
             "expected_pages": [],
-            "best_rerank_score": 6.743597030639648,
             "retrieved_chunks": [
                 {
                     "rank": 1,
                     "document": "sample_5.pdf",
-                    "page": 17,
-                    "distance": 0.30053651332855225,
-                    "retrieval_score": 0.03225806451612903,
-                    "bm25_score": 19.453379101040216,
-                    "rerank_score": 6.743597030639648
+                    "page": 22,
+                    "distance": 0.28649717569351196,
+                    "retrieval_score": 0.032266458495966696,
+                    "bm25_score": 19.453379101040216
                 },
                 {
                     "rank": 2,
@@ -1114,17 +1122,15 @@
                     "page": 12,
                     "distance": 0.3040146827697754,
                     "retrieval_score": 0.032266458495966696,
-                    "bm25_score": 19.453379101040216,
-                    "rerank_score": 6.713588714599609
+                    "bm25_score": 19.453379101040216
                 },
                 {
                     "rank": 3,
                     "document": "sample_5.pdf",
-                    "page": 22,
-                    "distance": 0.28649717569351196,
-                    "retrieval_score": 0.032266458495966696,
-                    "bm25_score": 19.453379101040216,
-                    "rerank_score": 6.68623161315918
+                    "page": 17,
+                    "distance": 0.30053651332855225,
+                    "retrieval_score": 0.03225806451612903,
+                    "bm25_score": 19.453379101040216
                 },
                 {
                     "rank": 4,
@@ -1132,8 +1138,7 @@
                     "page": 18,
                     "distance": 0.3831115961074829,
                     "retrieval_score": 0.02797339593114241,
-                    "bm25_score": 17.85887896687908,
-                    "rerank_score": 4.620042324066162
+                    "bm25_score": 17.85887896687908
                 }
             ],
             "metrics": {
@@ -1156,7 +1161,6 @@
                 "sample_6.pdf"
             ],
             "expected_pages": [],
-            "best_rerank_score": 9.574073791503906,
             "retrieved_chunks": [
                 {
                     "rank": 1,
@@ -1164,35 +1168,31 @@
                     "page": 2,
                     "distance": 0.2902487516403198,
                     "retrieval_score": 0.03278688524590164,
-                    "bm25_score": 31.7616275604814,
-                    "rerank_score": 9.574073791503906
+                    "bm25_score": 31.7616275604814
                 },
                 {
                     "rank": 2,
                     "document": "sample_6.pdf",
-                    "page": 20,
-                    "distance": 0.3052317500114441,
-                    "retrieval_score": 0.03149801587301587,
-                    "bm25_score": 27.271251241479582,
-                    "rerank_score": 8.76141357421875
+                    "page": 15,
+                    "distance": 0.30072832107543945,
+                    "retrieval_score": 0.03200204813108039,
+                    "bm25_score": 27.271251241479582
                 },
                 {
                     "rank": 3,
                     "document": "sample_6.pdf",
-                    "page": 15,
-                    "distance": 0.30072832107543945,
-                    "retrieval_score": 0.03200204813108039,
-                    "bm25_score": 27.271251241479582,
-                    "rerank_score": 8.688507080078125
+                    "page": 10,
+                    "distance": 0.3082616329193115,
+                    "retrieval_score": 0.031754032258064516,
+                    "bm25_score": 27.271251241479582
                 },
                 {
                     "rank": 4,
                     "document": "sample_6.pdf",
-                    "page": 10,
-                    "distance": 0.3082616329193115,
-                    "retrieval_score": 0.031754032258064516,
-                    "bm25_score": 27.271251241479582,
-                    "rerank_score": 8.65660572052002
+                    "page": 20,
+                    "distance": 0.3052317500114441,
+                    "retrieval_score": 0.03149801587301587,
+                    "bm25_score": 27.271251241479582
                 }
             ],
             "metrics": {
@@ -1215,43 +1215,38 @@
                 "sample_6.pdf"
             ],
             "expected_pages": [],
-            "best_rerank_score": 8.754425048828125,
             "retrieved_chunks": [
                 {
                     "rank": 1,
                     "document": "sample_6.pdf",
-                    "page": 19,
-                    "distance": 0.4311232566833496,
-                    "retrieval_score": 0.030536130536130537,
-                    "bm25_score": 17.168420325419287,
-                    "rerank_score": 8.754425048828125
+                    "page": 12,
+                    "distance": 0.44276463985443115,
+                    "retrieval_score": 0.030621785881252923,
+                    "bm25_score": 17.168420325419287
                 },
                 {
                     "rank": 2,
                     "document": "sample_6.pdf",
-                    "page": 14,
-                    "distance": 0.4518185257911682,
-                    "retrieval_score": 0.029030910609857977,
-                    "bm25_score": 17.168420325419287,
-                    "rerank_score": 8.75094985961914
+                    "page": 19,
+                    "distance": 0.4311232566833496,
+                    "retrieval_score": 0.030536130536130537,
+                    "bm25_score": 17.168420325419287
                 },
                 {
                     "rank": 3,
                     "document": "sample_6.pdf",
-                    "page": 22,
-                    "distance": 0.4366142749786377,
-                    "retrieval_score": 0.029857397504456328,
-                    "bm25_score": 17.168420325419287,
-                    "rerank_score": 8.747644424438477
+                    "page": 1,
+                    "distance": 0.36420178413391113,
+                    "retrieval_score": 0.03047794966520434,
+                    "bm25_score": 14.299773651237345
                 },
                 {
                     "rank": 4,
                     "document": "sample_6.pdf",
-                    "page": 24,
-                    "distance": 0.433027446269989,
-                    "retrieval_score": 0.029850746268656716,
-                    "bm25_score": 17.168420325419287,
-                    "rerank_score": 8.747186660766602
+                    "page": 21,
+                    "distance": 0.4121147394180298,
+                    "retrieval_score": 0.0304147465437788,
+                    "bm25_score": 17.030140866849482
                 }
             ],
             "metrics": {
@@ -1274,16 +1269,14 @@
                 "sample_6.pdf"
             ],
             "expected_pages": [],
-            "best_rerank_score": 7.5738677978515625,
             "retrieved_chunks": [
                 {
                     "rank": 1,
                     "document": "sample_6.pdf",
-                    "page": 18,
-                    "distance": 0.35570621490478516,
-                    "retrieval_score": 0.03149801587301587,
-                    "bm25_score": 16.611846380761538,
-                    "rerank_score": 7.5738677978515625
+                    "page": 11,
+                    "distance": 0.3628290891647339,
+                    "retrieval_score": 0.031544957774465976,
+                    "bm25_score": 16.611846380761538
                 },
                 {
                     "rank": 2,
@@ -1291,17 +1284,15 @@
                     "page": 21,
                     "distance": 0.35563981533050537,
                     "retrieval_score": 0.0315136476426799,
-                    "bm25_score": 16.611846380761538,
-                    "rerank_score": 7.569577693939209
+                    "bm25_score": 16.611846380761538
                 },
                 {
                     "rank": 3,
                     "document": "sample_6.pdf",
-                    "page": 23,
-                    "distance": 0.3559555411338806,
-                    "retrieval_score": 0.030776515151515152,
-                    "bm25_score": 16.611846380761538,
-                    "rerank_score": 7.564074516296387
+                    "page": 18,
+                    "distance": 0.35570621490478516,
+                    "retrieval_score": 0.03149801587301587,
+                    "bm25_score": 16.611846380761538
                 },
                 {
                     "rank": 4,
@@ -1309,8 +1300,7 @@
                     "page": 13,
                     "distance": 0.3630182147026062,
                     "retrieval_score": 0.031054405392392875,
-                    "bm25_score": 16.611846380761538,
-                    "rerank_score": 7.555051326751709
+                    "bm25_score": 16.611846380761538
                 }
             ],
             "metrics": {
@@ -1333,7 +1323,6 @@
                 "sample_6.pdf"
             ],
             "expected_pages": [],
-            "best_rerank_score": 9.015674591064453,
             "retrieved_chunks": [
                 {
                     "rank": 1,
@@ -1341,17 +1330,15 @@
                     "page": 18,
                     "distance": 0.36250269412994385,
                     "retrieval_score": 0.03200204813108039,
-                    "bm25_score": 31.073067153844217,
-                    "rerank_score": 9.015674591064453
+                    "bm25_score": 31.073067153844217
                 },
                 {
                     "rank": 2,
                     "document": "sample_6.pdf",
-                    "page": 23,
-                    "distance": 0.3635932207107544,
-                    "retrieval_score": 0.03149801587301587,
-                    "bm25_score": 31.073067153844217,
-                    "rerank_score": 9.01196002960205
+                    "page": 8,
+                    "distance": 0.37756454944610596,
+                    "retrieval_score": 0.031544957774465976,
+                    "bm25_score": 31.073067153844217
                 },
                 {
                     "rank": 3,
@@ -1359,17 +1346,15 @@
                     "page": 13,
                     "distance": 0.37273645401000977,
                     "retrieval_score": 0.0315136476426799,
-                    "bm25_score": 31.073067153844217,
-                    "rerank_score": 9.004589080810547
+                    "bm25_score": 31.073067153844217
                 },
                 {
                     "rank": 4,
                     "document": "sample_6.pdf",
-                    "page": 8,
-                    "distance": 0.37756454944610596,
-                    "retrieval_score": 0.031544957774465976,
-                    "bm25_score": 31.073067153844217,
-                    "rerank_score": 8.963622093200684
+                    "page": 23,
+                    "distance": 0.3635932207107544,
+                    "retrieval_score": 0.03149801587301587,
+                    "bm25_score": 31.073067153844217
                 }
             ],
             "metrics": {
@@ -1390,9 +1375,41 @@
             "answerable": false,
             "expected_sources": [],
             "expected_pages": [],
-            "best_rerank_score": null,
-            "retrieved_chunks": [],
-            "retrieval_candidates_found": false
+            "retrieved_chunks": [
+                {
+                    "rank": 1,
+                    "document": "sample_1.pdf",
+                    "page": 8,
+                    "distance": 0.5481273531913757,
+                    "retrieval_score": 0.01639344262295082,
+                    "bm25_score": null
+                },
+                {
+                    "rank": 2,
+                    "document": "sample_2.pdf",
+                    "page": 2,
+                    "distance": null,
+                    "retrieval_score": 0.01639344262295082,
+                    "bm25_score": 18.311380325372284
+                },
+                {
+                    "rank": 3,
+                    "document": "sample_4.pdf",
+                    "page": 1,
+                    "distance": 0.5574102401733398,
+                    "retrieval_score": 0.016129032258064516,
+                    "bm25_score": null
+                },
+                {
+                    "rank": 4,
+                    "document": "sample_3.pdf",
+                    "page": 2,
+                    "distance": null,
+                    "retrieval_score": 0.016129032258064516,
+                    "bm25_score": 8.805191118042142
+                }
+            ],
+            "retrieval_candidates_found": true
         }
     ]
 }

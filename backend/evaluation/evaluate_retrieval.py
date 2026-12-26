@@ -21,10 +21,10 @@ def normalize_sources(expected_source):
         return []
 
     if isinstance(expected_source, str):
-        return [expected_source]
+        return [Path(expected_source).name]
 
     if isinstance(expected_source, list):
-        return expected_source
+        return [Path(source).name for source in expected_source]
 
     raise ValueError(f"Invalid expected_source: {expected_source}")
 
@@ -50,11 +50,8 @@ def calculate_metrics(retrieved_chunks, expected_sources):
         for source in retrieved_sources
     )
 
-    # Precision among the chunks actually retrieved.
-    precision = (
-        relevant_count / len(retrieved_sources)
-        if retrieved_sources else 0.0
-    )
+    # Precision@K always uses the fixed K denominator.
+    precision = relevant_count / TOP_K
 
     relevant_documents = (
         set(retrieved_sources) & set(expected_sources)
@@ -85,10 +82,7 @@ def calculate_page_metrics(
     expected_sources,
     expected_pages
 ):
-    """
-    Calculate page-level metrics for questions with verified
-    expected page numbers.
-    """
+    """Calculate page-level metrics for annotated questions."""
 
     if not expected_pages or len(expected_sources) != 1:
         return None
@@ -111,11 +105,8 @@ def calculate_page_metrics(
         for item in retrieved_pages
     )
 
-    # Precision among the pages actually retrieved.
-    precision = (
-        relevant_count / len(retrieved_pages)
-        if retrieved_pages else 0.0
-    )
+    # Fixed denominator, including when fewer than K chunks are returned.
+    precision = relevant_count / TOP_K
 
     retrieved_expected_pages = {
         item["page"]
@@ -150,6 +141,9 @@ def calculate_page_metrics(
 
 
 def main():
+    if TOP_K <= 0:
+        raise ValueError("TOP_K must be greater than zero.")
+
     if not QUESTIONS_FILE.exists():
         raise FileNotFoundError(
             f"Questions file not found: {QUESTIONS_FILE}"
@@ -176,10 +170,6 @@ def main():
     answerable_metrics = []
     page_metrics = []
     question_results = []
-
-    answerable_best_scores = []
-    unsupported_best_scores = []
-
     unsupported_results = []
 
     print("\n========== FINBASE RETRIEVAL EVALUATION ==========\n")
@@ -207,16 +197,11 @@ def main():
         )
 
         retrieved_details = []
-        rerank_scores = []
 
-        for rank, chunk in enumerate(chunks, start=1):
+        for rank, chunk in enumerate(chunks[:TOP_K], start=1):
             metadata = chunk["metadata"]
             distance = chunk.get("distance")
-            rerank_score = chunk.get("rerank_score")
-
-            if rerank_score is not None:
-                rerank_score = float(rerank_score)
-                rerank_scores.append(rerank_score)
+            bm25_score = chunk.get("bm25_score")
 
             retrieved_details.append({
                 "rank": rank,
@@ -227,13 +212,10 @@ def main():
                 ),
                 "retrieval_score": float(chunk["retrieval_score"]),
                 "bm25_score": (
-                    float(chunk["bm25_score"])
-                    if chunk.get("bm25_score") is not None else None
-                ),
-                "rerank_score": rerank_score
+                    float(bm25_score)
+                    if bm25_score is not None else None
+                )
             })
-
-        best_score = max(rerank_scores) if rerank_scores else None
 
         result = {
             "question_id": question_id,
@@ -241,7 +223,6 @@ def main():
             "answerable": is_answerable,
             "expected_sources": expected_sources,
             "expected_pages": expected_pages,
-            "best_rerank_score": best_score,
             "retrieved_chunks": retrieved_details
         }
 
@@ -259,13 +240,9 @@ def main():
             result["metrics"] = metrics
             answerable_metrics.append(metrics)
 
-            if best_score is not None:
-                answerable_best_scores.append(best_score)
-
             print(f"Document Precision@4: {metrics['precision_at_4']}")
             print(f"Document Recall@4: {metrics['recall_at_4']}")
             print(f"Document MRR: {metrics['reciprocal_rank']}")
-            print(f"Best Cross-Encoder Score: {best_score}")
 
             page_result = calculate_page_metrics(
                 chunks,
@@ -292,54 +269,18 @@ def main():
 
         else:
             result["retrieval_candidates_found"] = bool(chunks)
-
-            if best_score is not None:
-                unsupported_best_scores.append(best_score)
-
             unsupported_results.append(result)
 
             print(
                 "Unsupported question; candidates found: "
                 f"{bool(chunks)}"
             )
-            print(f"Best Cross-Encoder Score: {best_score}")
 
         question_results.append(result)
         print("-" * 55)
 
     if not answerable_metrics:
         raise ValueError("No answerable questions available.")
-
-    score_analysis = {
-        "answerable_questions_with_scores": len(answerable_best_scores),
-        "unsupported_questions_with_scores": len(unsupported_best_scores),
-
-        "answerable_best_score_min": (
-            round(min(answerable_best_scores), 4)
-            if answerable_best_scores else None
-        ),
-        "answerable_best_score_max": (
-            round(max(answerable_best_scores), 4)
-            if answerable_best_scores else None
-        ),
-        "answerable_best_score_mean": (
-            round(mean(answerable_best_scores), 4)
-            if answerable_best_scores else None
-        ),
-
-        "unsupported_best_score_min": (
-            round(min(unsupported_best_scores), 4)
-            if unsupported_best_scores else None
-        ),
-        "unsupported_best_score_max": (
-            round(max(unsupported_best_scores), 4)
-            if unsupported_best_scores else None
-        ),
-        "unsupported_best_score_mean": (
-            round(mean(unsupported_best_scores), 4)
-            if unsupported_best_scores else None
-        )
-    }
 
     summary = {
         "total_questions": len(questions),
@@ -388,12 +329,11 @@ def main():
             for item in unsupported_results
         ),
 
-        "cross_encoder_score_analysis": score_analysis,
-
         "evaluation_type": (
-            "Document-level, annotated page-level, "
-            "and Cross-Encoder score evaluation"
+            "Hybrid dense and BM25 retrieval with "
+            "Reciprocal Rank Fusion and annotated page-level evaluation"
         ),
+        "precision_denominator": TOP_K,
         "top_k": TOP_K
     }
 
@@ -409,11 +349,6 @@ def main():
             indent=4,
             ensure_ascii=False
         )
-
-    print("\n========== CROSS-ENCODER SCORE ANALYSIS ==========\n")
-
-    for key, value in score_analysis.items():
-        print(f"{key}: {value}")
 
     print("\n========== FINAL RESULTS ==========\n")
 

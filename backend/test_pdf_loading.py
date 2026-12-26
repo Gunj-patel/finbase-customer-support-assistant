@@ -1,35 +1,78 @@
 
-from pathlib import Path
+import pymupdf
+import pytest
+
 from app.services.document_loader import load_documents
 
 
-# Locate the data folder relative to this file.
-BASE_DIR = Path(__file__).resolve().parent
-DATA_DIR = BASE_DIR / "data"
+def create_test_pdf(path, pages):
+    """Create a small temporary PDF for testing."""
+    pdf = pymupdf.open()
 
-documents = load_documents(str(DATA_DIR))
+    for text in pages:
+        page = pdf.new_page()
+        page.insert_text((72, 72), text)
 
-print("\n========== PDF INGESTION RESULTS ==========")
+    pdf.save(path)
+    pdf.close()
 
-print(f"Total pages extracted: {len(documents)}")
 
-sources = set()
+def test_load_documents_extracts_pdf_text(tmp_path):
+    pdf_path = tmp_path / "sample.pdf"
 
-for document in documents:
-    sources.add(document["metadata"]["source"])
+    create_test_pdf(
+        pdf_path,
+        ["FinBase fixed deposit information."]
+    )
 
-print(f"Total PDF files processed: {len(sources)}")
+    documents = load_documents(str(tmp_path))
 
-print("\nPDF files:")
-for source in sorted(sources):
-    print(f"- {source}")
+    assert len(documents) == 1
+    assert "FinBase fixed deposit information" in documents[0]["page_content"]
 
-print("\n========== FIRST PAGE PREVIEW ==========")
 
-if documents:
-    first_document = documents[0]
+def test_load_documents_preserves_metadata(tmp_path):
+    pdf_path = tmp_path / "sample.pdf"
 
-    print("Source:", first_document["metadata"]["source"])
-    print("Page:", first_document["metadata"]["page"])
-    print("Extracted text:")
-    print(first_document["page_content"][:1000])
+    create_test_pdf(
+        pdf_path,
+        ["Customer banking information."]
+    )
+
+    documents = load_documents(str(tmp_path))
+
+    metadata = documents[0]["metadata"]
+
+    assert metadata["source"] == "sample.pdf"
+    assert metadata["page"] == 1
+    assert metadata["total_pages"] == 1
+
+
+def test_load_documents_extracts_multiple_pages(tmp_path):
+    pdf_path = tmp_path / "sample.pdf"
+
+    create_test_pdf(
+        pdf_path,
+        [
+            "First page information.",
+            "Second page information."
+        ]
+    )
+
+    documents = load_documents(str(tmp_path))
+
+    assert len(documents) == 2
+    assert documents[0]["metadata"]["page"] == 1
+    assert documents[1]["metadata"]["page"] == 2
+
+
+def test_load_documents_raises_for_missing_directory(tmp_path):
+    missing_dir = tmp_path / "missing"
+
+    with pytest.raises(FileNotFoundError):
+        load_documents(str(missing_dir))
+
+
+def test_load_documents_raises_when_no_pdfs_exist(tmp_path):
+    with pytest.raises(FileNotFoundError):
+        load_documents(str(tmp_path))

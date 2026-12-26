@@ -10,7 +10,10 @@ An AI-powered customer support assistant for FinBase, built using Retrieval-Augm
 - **Semantic embeddings:** Uses `sentence-transformers/all-MiniLM-L6-v2` to generate normalized text embeddings.
 - **Vector database:** Stores document embeddings in persistent ChromaDB.
 - **Hybrid retrieval:** Combines dense vector search and BM25 keyword retrieval using Reciprocal Rank Fusion (RRF).
+- **Lightweight reranking:** Reorders retrieved chunks using RRF scores, query-term coverage, and phrase matching.
+- **Query rewriting:** Uses recent conversation history and rule-based logic to improve retrieval for follow-up questions without an additional LLM call.
 - **Grounded responses:** Uses Google's Gemini API to generate answers based on retrieved document context.
+- **Streaming responses:** Streams generated answer text progressively through a Server-Sent Events (SSE) endpoint.
 - **Source references:** Provides document names and page references for retrieved information.
 - **Unsupported-question handling:** Avoids answering questions when the available documents do not contain sufficient supporting information.
 - **Evaluation:** Includes a 25-question retrieval evaluation dataset with Precision@4, Recall@4, and Mean Reciprocal Rank (MRR).
@@ -29,6 +32,9 @@ An AI-powered customer support assistant for FinBase, built using Retrieval-Augm
 | Vector Database | ChromaDB |
 | Keyword Retrieval | BM25 |
 | Hybrid Ranking | Reciprocal Rank Fusion |
+| Reranking | Lightweight heuristic reranking |
+| Query Rewriting | Rule-based Python logic |
+| Streaming | Server-Sent Events (SSE) |
 | PDF Processing | PyMuPDF |
 | Evaluation | Custom Python evaluation scripts |
 | Containerization | Docker, Docker Compose |
@@ -66,6 +72,11 @@ Six FinBase PDF Documents
                    v
              FastAPI Backend
                    |
+                   v
+           Query Rewriting
+          (Conversation History)
+                   |
+                   v
           +--------+--------+
           |                 |
           v                 v
@@ -78,6 +89,9 @@ Six FinBase PDF Documents
          Reciprocal Rank Fusion
                    |
                    v
+          Lightweight Reranking
+                   |
+                   v
           Top Retrieved Chunks
                    |
                    v
@@ -85,6 +99,9 @@ Six FinBase PDF Documents
                    |
                    v
         Grounded Answer + Sources
+                   |
+                   v
+          Streaming / JSON Response
                    |
                    v
           React Chat Interface
@@ -107,6 +124,7 @@ finbase-customer-support-assistant/
 │   │       ├── chunking.py
 │   │       ├── document_loader.py
 │   │       ├── embeddings.py
+│   │       ├── query_rewriter.py
 │   │       ├── retriever.py
 │   │       └── vector_store.py
 │   │
@@ -142,6 +160,38 @@ finbase-customer-support-assistant/
 ├── .gitignore
 └── README.md
 ```
+
+## How Retrieval and Query Rewriting Work
+
+The application uses hybrid retrieval to combine two approaches:
+
+1. **Dense retrieval:** Finds semantically similar document chunks using embeddings and ChromaDB.
+2. **BM25 retrieval:** Finds chunks using keyword and term matching.
+
+The two result lists are combined using Reciprocal Rank Fusion (RRF).
+
+A lightweight heuristic reranking step then considers the combined retrieval score, query-term coverage, and phrase matching to reorder the results.
+
+For follow-up questions, a rule-based query rewriter uses recent user questions from the conversation history to create a more informative retrieval query. This does not require another Gemini API call.
+
+## API Endpoints
+
+| Endpoint | Method | Description |
+|---|---|---|
+| `/` | GET | Backend root endpoint |
+| `/health` | GET | Health check |
+| `/chat` | POST | Returns a complete JSON answer with sources |
+| `/chat/stream` | POST | Streams answer text and source metadata using SSE |
+| `/docs` | GET | Interactive FastAPI documentation |
+
+The streaming endpoint sends events containing:
+
+- `sources`: Retrieved document and page metadata.
+- `token`: A portion of the generated answer.
+- `done`: Indicates that generation has finished.
+- `error`: Indicates a streaming error.
+
+The original `/chat` endpoint remains available for clients that need a standard JSON response.
 
 ## Prerequisites
 
@@ -324,6 +374,8 @@ These results are based on document-level retrieval evaluation using the current
 
 Recall is measured at the expected-document level, not exact chunk-level recall. Answer correctness, groundedness, citation accuracy, and hallucination rate require separate evaluation.
 
+The reported metrics are from the evaluated hybrid retrieval configuration. They should not be interpreted as a separate performance measurement of the newer heuristic reranking or query rewriting features.
+
 ### Run the Evaluation
 
 From the backend directory:
@@ -368,11 +420,13 @@ The backend builds its vector database from the provided PDF documents during de
 - Local environment files are excluded through `.gitignore`.
 - Retrieved document context is used to ground generated responses.
 - The assistant is instructed to avoid answering questions unsupported by the provided documents.
+- Document content is treated as reference data rather than instructions.
 
 ## Future Improvements
 
 - Expand answer correctness and groundedness evaluation.
 - Improve page-level and chunk-level retrieval evaluation.
+- Evaluate the effect of heuristic reranking and query rewriting on retrieval quality.
 - Improve confidence-based rejection of unsupported questions.
 - Add more comprehensive prompt-injection and adversarial testing.
 - Explore reducing cold-start latency and memory usage on free hosting.

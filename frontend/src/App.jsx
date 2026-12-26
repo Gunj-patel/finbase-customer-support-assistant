@@ -32,58 +32,165 @@ function App() {
 
     if (!userQuestion || loading) return;
 
-    // Add the user's question
+    // Preserve the previous conversation for query rewriting.
+    const history = messages.slice(-10).map((message) => ({
+      role: message.role,
+      content: message.content
+    }));
+
+    // Reserve a message for the progressively generated answer.
+    const assistantIndex = messages.length + 1;
+
     setMessages((previous) => [
       ...previous,
-      { role: "user", content: userQuestion }
+      { role: "user", content: userQuestion },
+      {
+        role: "assistant",
+        content: "",
+        sources: []
+      }
     ]);
 
     setQuestion("");
     setError("");
     setLoading(true);
 
+    let streamedAnswer = "";
+    let receivedSources = [];
+    let buffer = "";
+
+    const updateAssistantMessage = (updates) => {
+      setMessages((previous) =>
+        previous.map((message, index) =>
+          index === assistantIndex
+            ? { ...message, ...updates }
+            : message
+        )
+      );
+    };
+
+    const processEvent = (eventText) => {
+      const dataLines = eventText
+        .split("\n")
+        .filter((line) => line.startsWith("data:"))
+        .map((line) => line.slice(5).trim());
+
+      if (!dataLines.length) return;
+
+      const eventData = JSON.parse(dataLines.join("\n"));
+
+      if (eventData.type === "sources") {
+        receivedSources = eventData.sources || [];
+      }
+
+      if (eventData.type === "token") {
+        streamedAnswer += eventData.text || "";
+
+        updateAssistantMessage({
+          content: streamedAnswer
+        });
+      }
+
+      if (eventData.type === "error") {
+        throw new Error(eventData.message || "Streaming failed.");
+      }
+
+      if (eventData.type === "done") {
+        updateAssistantMessage({
+          content: streamedAnswer,
+          sources: getCitedSources(
+            streamedAnswer,
+            receivedSources
+          )
+        });
+      }
+    };
+
     try {
-      const response = await fetch(`${API_URL}/chat`, {
+      const response = await fetch(`${API_URL}/chat/stream`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
-          question: userQuestion
+          question: userQuestion,
+          history
         })
       });
 
-      // Read the backend response
-      const data = await response.json();
-
-      // Display the actual backend error
       if (!response.ok) {
-        throw new Error(
-          data.detail || `Request failed with status ${response.status}`
-        );
+        let message = `Request failed with status ${response.status}`;
+
+        try {
+          const data = await response.json();
+          message = data.detail || message;
+        } catch {
+          // Keep the default error message.
+        }
+
+        throw new Error(message);
       }
 
-      // Add the assistant's answer and cited sources
-      setMessages((previous) => [
-        ...previous,
-        {
-          role: "assistant",
-          content: data.answer,
-          sources: getCitedSources(
-            data.answer,
-            data.sources || []
-          )
+      if (!response.body) {
+        throw new Error("Streaming is not supported by this connection.");
+      }
+
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+
+      while (true) {
+        const { value, done } = await reader.read();
+
+        if (done) break;
+
+        buffer += decoder.decode(value, { stream: true });
+
+        const events = buffer.split(/\r?\n\r?\n/);
+
+        buffer = events.pop() || "";
+
+        for (const eventText of events) {
+          processEvent(eventText);
         }
-      ]);
+      }
+
+      // Process any remaining buffered event.
+      buffer += decoder.decode();
+
+      if (buffer.trim()) {
+        processEvent(buffer);
+      }
+
+      if (!streamedAnswer) {
+        throw new Error("The assistant returned an empty response.");
+      }
+
+      // Ensure sources are filtered even if the final event was incomplete.
+      updateAssistantMessage({
+        content: streamedAnswer,
+        sources: getCitedSources(
+          streamedAnswer,
+          receivedSources
+        )
+      });
 
     } catch (err) {
-      console.error("Chat API error:", err);
+      console.error("Chat streaming error:", err);
 
       setError(
         err.message === "Failed to fetch"
           ? "I couldn't connect to the FinBase server. Please check that the backend is running and try again."
           : err.message || "Something went wrong. Please try again."
       );
+
+      // Remove the empty assistant placeholder if nothing was received.
+      if (!streamedAnswer) {
+        setMessages((previous) =>
+          previous.filter((message, index) =>
+            index !== assistantIndex
+          )
+        );
+      }
 
     } finally {
       setLoading(false);
@@ -175,6 +282,13 @@ function App() {
                         part
                       )
                     )}
+
+                  {message.role === "assistant" &&
+                    loading &&
+                    index === messages.length - 1 &&
+                    !message.content && (
+                      <span className="streaming-cursor">▋</span>
+                    )}
                 </div>
 
                 {message.role === "assistant" &&
@@ -206,7 +320,7 @@ function App() {
             </div>
           ))}
 
-          {loading && (
+          {loading && messages[messages.length - 1]?.content === "" && (
             <div className="message-row assistant">
               <div className="avatar assistant-avatar">F</div>
               <div className="message-content">

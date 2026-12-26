@@ -443,3 +443,14 @@
     font-size: 9px;
   }
 }
+.streaming-cursor {
+  display: inline-block;
+  margin-left: 3px;
+  animation: cursor-blink 0.8s steps(2, start) infinite;
+}
+
+@keyframes cursor-blink {
+  to {
+    visibility: hidden;
+  }
+}

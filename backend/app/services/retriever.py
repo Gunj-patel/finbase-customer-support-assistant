@@ -1,3 +1,4 @@
+
 import re
 import chromadb
 
@@ -201,6 +202,65 @@ def reciprocal_rank_fusion(
     )
 
 
+def rerank_chunks(
+    question: str,
+    chunks: list[dict]
+) -> list[dict]:
+    """
+    Lightweight second-stage reranking.
+
+    Combines the original RRF score with query-term
+    coverage and exact phrase matching.
+    """
+
+    if not chunks:
+        return []
+
+    query_tokens = set(tokenize(question))
+
+    if not query_tokens:
+        return chunks
+
+    max_rrf_score = max(
+        chunk.get("retrieval_score", 0)
+        for chunk in chunks
+    ) or 1
+
+    for chunk in chunks:
+        content = chunk["content"].lower()
+        content_tokens = set(tokenize(content))
+
+        matched_terms = query_tokens.intersection(
+            content_tokens
+        )
+
+        term_coverage = (
+            len(matched_terms) / len(query_tokens)
+        )
+
+        phrase_match = (
+            1.0
+            if question.lower().strip() in content
+            else 0.0
+        )
+
+        normalized_rrf = (
+            chunk.get("retrieval_score", 0) / max_rrf_score
+        )
+
+        chunk["rerank_score"] = (
+            0.50 * normalized_rrf
+            + 0.40 * term_coverage
+            + 0.10 * phrase_match
+        )
+
+    return sorted(
+        chunks,
+        key=lambda chunk: chunk["rerank_score"],
+        reverse=True
+    )
+
+
 def retrieve_relevant_chunks(
     question: str,
     persist_directory: str,
@@ -212,11 +272,9 @@ def retrieve_relevant_chunks(
     1. Dense vector retrieval
     2. BM25 lexical retrieval
     3. Reciprocal Rank Fusion
-    4. Product-context filtering
-    5. Duplicate-page suppression
-
-    Cross-Encoder reranking is intentionally removed
-    to reduce RAM consumption.
+    4. Lightweight reranking
+    5. Product-context filtering
+    6. Duplicate-page suppression
     """
 
     if not question or not question.strip():
@@ -317,7 +375,13 @@ def retrieve_relevant_chunks(
         lexical_results
     )
 
-    # 4. Product-context filtering.
+    # 4. Lightweight second-stage reranking.
+    combined_results = rerank_chunks(
+        question,
+        combined_results
+    )
+
+    # 5. Product-context filtering.
     query_context = get_query_context(question)
 
     if query_context:
@@ -333,7 +397,7 @@ def retrieve_relevant_chunks(
         if matching_results:
             combined_results = matching_results
 
-    # 5. Duplicate-page suppression.
+    # 6. Duplicate-page suppression.
     selected = []
     selected_pages = set()
 
@@ -378,7 +442,7 @@ def retrieve_relevant_chunks(
             "distance": chunk.get("distance"),
             "retrieval_score": chunk["retrieval_score"],
             "bm25_score": chunk.get("bm25_score"),
-            "rerank_score": None
+            "rerank_score": chunk.get("rerank_score")
         }
         for chunk in selected
     ]

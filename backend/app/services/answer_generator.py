@@ -1,3 +1,4 @@
+
 import os
 import time
 from pathlib import Path
@@ -18,45 +19,20 @@ NO_ANSWER = (
 )
 
 
-def generate_answer(
+def prepare_prompt(
     question: str,
     retrieved_chunks: list[dict]
-) -> dict:
+) -> tuple[str, list[dict]]:
     """
-    Generate a grounded answer using Gemini and retrieved PDF context.
+    Prepare the grounded prompt and source references.
     """
 
-    # 1. Validate the question
     if not question or not question.strip():
         raise ValueError("Question cannot be empty.")
 
     question = question.strip()
-
-    # 2. Handle empty retrieval results
-    if not retrieved_chunks:
-        return {
-            "answer": NO_ANSWER,
-            "sources": []
-        }
-
-    # 3. Use the top-ranked hybrid retrieval results.
-    # Do not apply a fixed distance threshold:
-    # valid chunks can have distances greater than 0.45,
-    # and BM25-only results may have distance=None.
     retrieved_chunks = retrieved_chunks[:4]
 
-    # 4. Get Gemini API key
-    api_key = os.getenv("GEMINI_API_KEY")
-
-    if not api_key:
-        raise ValueError(
-            "GEMINI_API_KEY is missing. "
-            "Please check your backend/.env file."
-        )
-
-    client = genai.Client(api_key=api_key)
-
-    # 5. Prepare context and source references
     context_parts = []
     sources = []
 
@@ -83,7 +59,6 @@ Content:
 
     context = "\n\n".join(context_parts)
 
-    # 6. Create grounded prompt
     prompt = f"""
 You are FinBase's customer support assistant.
 
@@ -111,7 +86,41 @@ USER QUESTION:
 FINAL ANSWER:
 """
 
-    # 7. Generate answer using Gemini with retry logic
+    return prompt, sources
+
+
+def generate_answer(
+    question: str,
+    retrieved_chunks: list[dict]
+) -> dict:
+    """
+    Generate a complete grounded answer using Gemini.
+    """
+
+    if not question or not question.strip():
+        raise ValueError("Question cannot be empty.")
+
+    if not retrieved_chunks:
+        return {
+            "answer": NO_ANSWER,
+            "sources": []
+        }
+
+    prompt, sources = prepare_prompt(
+        question,
+        retrieved_chunks
+    )
+
+    api_key = os.getenv("GEMINI_API_KEY")
+
+    if not api_key:
+        raise ValueError(
+            "GEMINI_API_KEY is missing. "
+            "Please check your backend/.env file."
+        )
+
+    client = genai.Client(api_key=api_key)
+
     response = None
 
     for attempt in range(3):
@@ -119,9 +128,7 @@ FINAL ANSWER:
             response = client.models.generate_content(
                 model="gemini-3.8-flash",
                 contents=prompt,
-                config={
-                    "temperature": 0.1
-                }
+                config={"temperature": 0.1}
             )
             break
 
@@ -131,7 +138,6 @@ FINAL ANSWER:
 
             time.sleep(2 ** (attempt + 1))
 
-    # 8. Validate Gemini response
     answer = response.text if response else None
 
     if not answer:
@@ -139,8 +145,89 @@ FINAL ANSWER:
             "Gemini returned an empty response."
         )
 
-    # 9. Return answer and source references
     return {
         "answer": answer.strip(),
         "sources": sources
     }
+
+
+def generate_answer_stream(
+    question: str,
+    retrieved_chunks: list[dict]
+):
+    """
+    Stream a grounded Gemini answer in smaller text chunks.
+
+    Yields source metadata first, followed by answer text chunks.
+    """
+
+    if not question or not question.strip():
+        raise ValueError("Question cannot be empty.")
+
+    if not retrieved_chunks:
+        yield {
+            "type": "sources",
+            "sources": []
+        }
+        yield {
+            "type": "token",
+            "text": NO_ANSWER
+        }
+        return
+
+    prompt, sources = prepare_prompt(
+        question,
+        retrieved_chunks
+    )
+
+    api_key = os.getenv("GEMINI_API_KEY")
+
+    if not api_key:
+        raise ValueError(
+            "GEMINI_API_KEY is missing. "
+            "Please check your backend/.env file."
+        )
+
+    client = genai.Client(api_key=api_key)
+
+    # Send source metadata before the answer starts streaming.
+    yield {
+        "type": "sources",
+        "sources": sources
+    }
+
+    for attempt in range(3):
+        # Initialize before try so the exception handler
+        # can safely check it even if stream creation fails.
+        received_text = False
+
+        try:
+            stream = client.models.generate_content_stream(
+                model="gemini-3.8-flash",
+                contents=prompt,
+                config={"temperature": 0.1}
+            )
+
+            for chunk in stream:
+                text = getattr(chunk, "text", None)
+
+                if text:
+                    received_text = True
+                    yield {
+                        "type": "token",
+                        "text": text
+                    }
+
+            if not received_text:
+                raise RuntimeError(
+                    "Gemini returned an empty response."
+                )
+
+            return
+
+        except errors.ServerError:
+            # Retry only if no answer text has been sent yet.
+            if received_text or attempt == 2:
+                raise
+
+            time.sleep(2 ** (attempt + 1))

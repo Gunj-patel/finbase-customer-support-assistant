@@ -1,4 +1,3 @@
-
 # FinBase Customer Support Assistant
 
 An AI-powered customer support assistant for FinBase, built using Retrieval-Augmented Generation (RAG). It answers questions about banking products and services using information retrieved from FinBase's official PDF documents.
@@ -6,13 +5,15 @@ An AI-powered customer support assistant for FinBase, built using Retrieval-Augm
 ## Features
 
 - **Document ingestion:** Processes six FinBase PDF documents covering fixed deposits, payments, credit cards, savings accounts, personal loans, and KYC/compliance.
+- **PDF text extraction:** Uses PyMuPDF to extract text and page-level metadata.
 - **Text chunking:** Splits extracted content into overlapping chunks while preserving document and page metadata.
 - **Semantic embeddings:** Uses `sentence-transformers/all-MiniLM-L6-v2` to generate normalized text embeddings.
 - **Vector database:** Stores document embeddings in persistent ChromaDB.
 - **Hybrid retrieval:** Combines dense vector search and BM25 keyword retrieval using Reciprocal Rank Fusion (RRF).
 - **Grounded responses:** Uses Google's Gemini API to generate answers based on retrieved document context.
-- **Source references:** Provides document and page references for retrieved information.
-- **Evaluation:** Includes a 25-question retrieval evaluation dataset with Precision@4, Recall@4, and MRR.
+- **Source references:** Provides document names and page references for retrieved information.
+- **Unsupported-question handling:** Avoids answering questions when the available documents do not contain sufficient supporting information.
+- **Evaluation:** Includes a 25-question retrieval evaluation dataset with Precision@4, Recall@4, and Mean Reciprocal Rank (MRR).
 - **Web interface:** React-based chat interface connected to a FastAPI backend.
 
 ## Technology Stack
@@ -29,43 +30,61 @@ An AI-powered customer support assistant for FinBase, built using Retrieval-Augm
 | Hybrid Ranking | Reciprocal Rank Fusion |
 | PDF Processing | PyMuPDF |
 | Evaluation | Custom Python evaluation scripts |
+| Deployment | Vercel, Render |
 
 ## Architecture
 
+### Document Ingestion Pipeline
+
 ```text
-                 User Question
-                       |
-                       v
-              React Chat Interface
-                       |
-                       v
-                 FastAPI Backend
-                       |
-                       v
-                Query Embedding
-                       |
-             +---------+---------+
-             |                   |
-             v                   v
-       Dense Retrieval       BM25 Retrieval
-        (ChromaDB)           (Keyword Search)
-             |                   |
-             +---------+---------+
-                       |
-                       v
-              Reciprocal Rank Fusion
-                       |
-                       v
-               Top Retrieved Chunks
-                       |
-                       v
-                  Gemini API
-                       |
-                       v
-              Grounded Answer + Sources
-                       |
-                       v
-                React Chat Interface
+Six FinBase PDF Documents
+          |
+          v
+     PDF Extraction
+          |
+          v
+    Text Chunking
+          |
+          v
+  Embedding Generation
+          |
+          v
+ Persistent ChromaDB
+```
+
+### Question Answering Pipeline
+
+```text
+             User Question
+                   |
+                   v
+          React Chat Interface
+                   |
+                   v
+             FastAPI Backend
+                   |
+          +--------+--------+
+          |                 |
+          v                 v
+    Dense Retrieval    BM25 Retrieval
+     (ChromaDB)        (Keyword Search)
+          |                 |
+          +--------+--------+
+                   |
+                   v
+         Reciprocal Rank Fusion
+                   |
+                   v
+          Top Retrieved Chunks
+                   |
+                   v
+               Gemini API
+                   |
+                   v
+        Grounded Answer + Sources
+                   |
+                   v
+          React Chat Interface
 ```
 
 ## Project Structure
@@ -98,8 +117,8 @@ finbase-customer-support-assistant/
 │   │
 │   ├── evaluation/
 │   │   ├── debug_retrieval.py
-│   │   ├── evaluate.py
-│   │   ├── evaluation_results.json
+│   │   ├── evaluate_retrieval.py
+│   │   ├── evaluation_results_v2.json
 │   │   └── test_questions.json
 │   │
 │   ├── .env.example
@@ -163,7 +182,7 @@ Never commit your actual `.env` file or expose your API key publicly.
 
 ### 4. Build the vector database
 
-From the `backend` directory, run:
+From the backend directory, run:
 
 ```powershell
 python build_vector_store.py
@@ -173,7 +192,7 @@ This processes the PDF documents, creates chunks, generates embeddings, and stor
 
 ### 5. Start the backend
 
-From the `backend` directory:
+From the backend directory:
 
 ```powershell
 uvicorn app.main:app --reload
@@ -206,7 +225,7 @@ http://localhost:5173
 The project includes a custom evaluation dataset containing 25 questions:
 
 - 24 answerable questions.
-- 1 unsupported question used to test retrieval rejection.
+- 1 unsupported question used to evaluate retrieval behaviour.
 
 The hybrid retrieval system is evaluated using Precision@4, Recall@4, and Mean Reciprocal Rank (MRR).
 
@@ -214,32 +233,26 @@ The hybrid retrieval system is evaluated using Precision@4, Recall@4, and Mean R
 
 | Metric | Hybrid Retrieval |
 |---|---:|
-| Precision@4 | 92.71% |
+| Precision@4 | 98.96% |
 | Recall@4 | 100% |
-| MRR | 1.00 |
+| Mean Reciprocal Rank (MRR) | 1.00 |
 
-The dense-only baseline achieved:
+These results are based on document-level retrieval evaluation using the current 25-question dataset.
 
-| Metric | Dense Retrieval |
-|---|---:|
-| Precision@4 | 88.54% |
-| Recall@4 | 91.67% |
-| MRR | 0.9167 |
+Recall is measured at the expected-document level, not exact chunk-level recall. Answer correctness, groundedness, citation accuracy, and hallucination rate require separate evaluation.
 
-These are source-level retrieval metrics from the current evaluation dataset. Recall is measured at the expected-document level, so it should not be interpreted as exact chunk-level recall. Answer correctness, groundedness, citation accuracy, and hallucination rate require separate evaluation.
-
-### Run the evaluation
+### Run the Evaluation
 
 From the backend directory:
 
 ```powershell
-python evaluation/evaluate.py
+python evaluation/evaluate_retrieval.py
 ```
 
 Results are saved to:
 
 ```text
-backend/evaluation/evaluation_results.json
+backend/evaluation/evaluation_results_v2.json
 ```
 
 For retrieval debugging:
@@ -247,6 +260,24 @@ For retrieval debugging:
 ```powershell
 python evaluation/debug_retrieval.py
 ```
+
+### Run Backend Tests
+
+From the backend directory:
+
+```powershell
+python -m pytest -q
+```
+
+## Live Deployment
+
+- **Frontend:** https://finbase-customer-support-assistant-three.vercel.app
+- **Backend API:** https://finbase-customer-support-assistant-dhhs.onrender.com
+- **API Documentation:** https://finbase-customer-support-assistant-dhhs.onrender.com/docs
+
+The React frontend is deployed on Vercel, and the FastAPI backend is deployed on Render.
+
+The backend builds its vector database from the provided PDF documents during deployment. The Render free instance may experience a cold start after periods of inactivity.
 
 ## Security Considerations
 
@@ -257,11 +288,11 @@ python evaluation/debug_retrieval.py
 
 ## Future Improvements
 
-- Evaluate answer correctness, groundedness, and citation accuracy.
-- Improve retrieval relevance with page-level and chunk-level evaluation labels.
+- Expand answer correctness and groundedness evaluation.
+- Improve page-level and chunk-level retrieval evaluation.
 - Improve confidence-based rejection of unsupported questions.
 - Add more comprehensive prompt-injection and adversarial testing.
-- Deploy the frontend and backend for public access.
+- Explore reducing cold-start latency and memory usage on free hosting.
 
 ## Author
 

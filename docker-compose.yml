@@ -1,0 +1,59 @@
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+
+    container_name: finbase-backend
+
+    ports:
+      - "8000:8000"
+
+    env_file:
+      - ./backend/.env
+
+    environment:
+      FRONTEND_URL: http://localhost:5173
+
+    volumes:
+      - finbase_vector_store:/app/vector_store
+
+    command: >
+      sh -c "
+      if [ ! -f /app/vector_store/.initialized ]; then
+        echo 'Building vector database...';
+        python build_vector_store.py &&
+        touch /app/vector_store/.initialized;
+      fi &&
+      uvicorn app.main:app --host 0.0.0.0 --port 8000
+      "
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: http://localhost:8000
+
+    container_name: finbase-frontend
+
+    ports:
+      - "5173:80"
+
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  finbase_vector_store:

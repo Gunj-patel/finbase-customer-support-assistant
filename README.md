@@ -15,6 +15,7 @@ An AI-powered customer support assistant for FinBase, built using Retrieval-Augm
 - **Unsupported-question handling:** Avoids answering questions when the available documents do not contain sufficient supporting information.
 - **Evaluation:** Includes a 25-question retrieval evaluation dataset with Precision@4, Recall@4, and Mean Reciprocal Rank (MRR).
 - **Web interface:** React-based chat interface connected to a FastAPI backend.
+- **Docker support:** Runs the frontend and backend using Docker Compose with persistent ChromaDB storage.
 
 ## Technology Stack
 
@@ -30,7 +31,9 @@ An AI-powered customer support assistant for FinBase, built using Retrieval-Augm
 | Hybrid Ranking | Reciprocal Rank Fusion |
 | PDF Processing | PyMuPDF |
 | Evaluation | Custom Python evaluation scripts |
-| Deployment | Vercel, Render |
+| Containerization | Docker, Docker Compose |
+| Frontend Deployment | Vercel |
+| Backend Deployment | Render |
 
 ## Architecture
 
@@ -121,6 +124,8 @@ finbase-customer-support-assistant/
 │   │   ├── evaluation_results_v2.json
 │   │   └── test_questions.json
 │   │
+│   ├── Dockerfile
+│   ├── .dockerignore
 │   ├── .env.example
 │   ├── requirements.txt
 │   └── build_vector_store.py
@@ -128,18 +133,28 @@ finbase-customer-support-assistant/
 ├── frontend/
 │   ├── src/
 │   ├── public/
+│   ├── Dockerfile
+│   ├── .dockerignore
 │   ├── package.json
 │   └── ...
 │
+├── docker-compose.yml
 ├── .gitignore
 └── README.md
 ```
 
 ## Prerequisites
 
+For local development:
+
 - Python 3.10 or later
 - Node.js and npm
 - Google Gemini API key
+
+For Docker deployment:
+
+- Docker Desktop
+- Docker Compose
 
 ## Installation and Setup
 
@@ -219,6 +234,74 @@ npm run dev
 Open the local frontend URL displayed by Vite, usually:
 
 http://localhost:5173
+
+## Docker Setup
+
+The application can also run locally using Docker Compose.
+
+### 1. Prerequisites
+
+- Docker Desktop installed and running.
+- Docker Compose.
+
+### 2. Configure environment variables
+
+Create `backend/.env` using `backend/.env.example` and configure your Gemini API key.
+
+The actual `.env` file is excluded from the Docker build context and supplied to the backend container at runtime.
+
+### 3. Build Docker images
+
+From the project root:
+
+```powershell
+docker compose build
+```
+
+### 4. Start the application
+
+```powershell
+docker compose up -d
+```
+
+Docker Compose starts both the FastAPI backend and React frontend.
+
+Access the application:
+
+- **Frontend:** http://localhost:5173
+- **Backend API:** http://localhost:8000
+- **API Documentation:** http://localhost:8000/docs
+
+### 5. Verify container status
+
+```powershell
+docker compose ps
+```
+
+The backend health check verifies that the API is responding.
+
+### 6. Persistent vector storage
+
+Docker Compose uses a named volume called `finbase_vector_store` to persist the ChromaDB vector database.
+
+- The vector database is built during the first startup.
+- Subsequent container restarts reuse the existing database.
+- PDF extraction and embedding generation are not repeated unnecessarily.
+- The named volume keeps the database separate from the container lifecycle.
+
+### 7. Stop the application
+
+```powershell
+docker compose down
+```
+
+To remove containers and the persistent vector database:
+
+```powershell
+docker compose down -v
+```
+
+**Note:** The second command deletes the stored vector database. Use it only when you intentionally want to rebuild the database.
 
 ## Retrieval Evaluation
 

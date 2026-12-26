@@ -1,9 +1,15 @@
 
+--extra-index-url https://download.pytorch.org/whl/cpu
+
 fastapi
 uvicorn[standard]
 pymupdf
 langchain-text-splitters
-sentence-transformers
+
+torch==2.6.0+cpu
+transformers==4.49.0
+sentence-transformers==3.4.1
+
 chromadb
 python-dotenv
 pydantic
